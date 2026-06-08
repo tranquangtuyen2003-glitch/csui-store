@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ĐĂNG KÝ - TEAM C SỦI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../Head_Footer.css">
+    <link rel="stylesheet" href="./DangNhap.css"> 
+</head>
+<body>
+    <div id="sakura-cursor-container"></div>
+    <div id="toast-container"></div>
+
+   <header class="badhabits-header">
+        <div class="header-container">
+
+            <a href="../TrangChu.html" class="logo-box">
+                <span class="logo-main">C SỦI</span>
+                <span class="logo-sub">OFFICIAL STORE</span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="../MOST_POPULAR/MOST_POPULAR.html">MOST POPULAR</a>
+                <a href="../NEW_ARRIVALS/NEW_ARRIVALS.html">NEW ARRIVALS</a>
+
+                <div class="dropdown">
+                    <a href="#">CATALOG <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="../T-shirt/T-shirt.html">T-SHIRTS</a>
+                        <a href="../Hoodie/Hoodie.html">HOODIES</a>
+                        <a href="../Jackets/Jackets.html">JACKETS</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="#">COLLECTION <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="../Summer2024/Summer2024.html">SUMMER 2024</a>
+                        <a href="../Winter2023/Winter2023.html">WINTER 2023</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="#">INFORMATION <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="../CAREER/CAREER.html">CAREER</a>
+                        <a href="../STORE/STORE.html">STORE</a>
+                        <a href="../About_US/About_Us.html">About Us</a>
+                    </div>
+                </div>
+            </nav>
+
+           <div class="user-actions">
+                <button id="themeToggleBtn" class="search-btn" style="margin-right: 15px; font-size: 20px;" onclick="toggleTheme()">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Tìm kiếm...">
+                    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+                <a href="../DangNhap/DangNhap.html" id="authButton">ĐĂNG NHẬP</a>
+                <a href="../LichSuDonHang.html" id="historyButton">LỊCH SỬ</a>
+                <a href="../GioHang/GioHang.html">GIỎ HÀNG</a>
+            </div>
+    </header>
+    <main class="login-main-section">
+        <div class="login-container">
+            <!-- Cột trái: Khu vực Hoạt ảnh Nhân vật -->
+            <div class="login-left">
+                <div id="stage-container" class="character-stage">
+                    <!-- Nhân vật Tím (Cao) -->
+                    <div id="char-purple" class="character">
+                        <div class="face">
+                            <div class="flex" style="display: flex;">
+                                <div class="eye-socket"><div class="pupil"></div></div>
+                                <div class="eye-socket"><div class="pupil"></div></div>
+                            </div>
+                            <div class="mouth"></div>
+                        </div>
+                        <div class="back"></div>
+                    </div>
+
+                    <!-- Nhân vật Cam (Bán nguyệt) -->
+                    <div id="char-orange" class="character">
+                        <div class="face" style="padding-top: 1rem;">
+                            <div class="flex" style="display: flex;">
+                                <div class="eye-socket"><div class="pupil"></div></div>
+                                <div class="eye-socket"><div class="pupil"></div></div>
+                            </div>
+                            <div class="mouth"></div>
+                        </div>
+                    </div>
+
+                    <!-- Nhân vật Đen (Nhỏ) -->
+                    <div id="char-black" class="character">
+                        <div class="face" style="padding-top: 1.25rem;">
+                            <div class="flex" style="display: flex;">
+                                <div class="eye-socket"><div class="pupil"></div></div>
+                                <div class="eye-socket"><div class="pupil"></div></div>
+                            </div>
+                            <div class="mouth"></div>
+                        </div>
+                    </div>
+
+                    <!-- Nhân vật Vàng (Vừa) -->
+                    <div id="char-yellow" class="character">
+                        <div class="face" style="padding-top: 1.5rem;">
+                            <div class="flex" style="display: flex;">
+                                <div class="eye-socket"><div class="pupil"></div></div>
+                                <div class="eye-socket"><div class="pupil"></div></div>
+                            </div>
+                            <div class="mouth"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cột phải: Form Đăng ký -->
+            <div class="login-right">
+                <h2 class="login-title">Tạo Tài Khoản C Sủi</h2>
+
+                <form class="login-form" id="registerForm">
+                <input type="text" id="regName" placeholder="Nhập họ và tên" required style="width: 100%; padding: 12px; border: 1px solid #ddd; font-family: 'Inter'; margin-bottom: 15px;">
+
+                <input type="email" id="regEmail" placeholder="Nhập địa chỉ Email" required style="width: 100%; padding: 12px; border: 1px solid #ddd; font-family: 'Inter'; margin-bottom: 15px;">
+
+                <input type="tel" id="regPhone" placeholder="Số điện thoại (không bắt buộc)" style="width: 100%; padding: 12px; border: 1px solid #ddd; font-family: 'Inter'; margin-bottom: 15px;">
+                
+                <input type="password" id="regPassword" placeholder="Nhập mật khẩu (tối thiểu 6 ký tự)" required minlength="6" style="width: 100%; padding: 12px; border: 1px solid #ddd; font-family: 'Inter'; margin-bottom: 15px;">
+                
+                <input type="password" id="regConfirmPassword" placeholder="Nhập lại mật khẩu" required style="width: 100%; padding: 12px; border: 1px solid #ddd; font-family: 'Inter'; margin-bottom: 15px;">
+
+                <button type="submit" class="submit-btn" id="btnSubmit">Đăng Ký Ngay</button>
+                
+                <div style="text-align: center; margin-top: 15px; font-size: 14px;">
+                    <a href="./DangNhap.html" style="color: #000; font-weight: bold; text-decoration: underline;">Đã có tài khoản? Đăng nhập tại đây</a>
+                </div>
+            </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="../api.js"></script>
+    <script src="../global.js"></script>
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        /* === PHẦN 1: CHUỘT SAKURA === */
+        const cursorContainer = document.getElementById('sakura-cursor-container');
+        if (cursorContainer) {
+            const star = document.createElement('div');
+            star.className = 'sakura-star';
+            cursorContainer.appendChild(star);
+
+            document.addEventListener('mousemove', (e) => {
+                star.style.left = e.clientX + 'px';
+                star.style.top = e.clientY + 'px';
+
+                if (Math.random() < 0.1) {
+                    const petal = document.createElement('div');
+                    petal.className = 'sakura-petal';
+                    petal.style.left = e.clientX + 'px';
+                    petal.style.top = e.clientY + 'px';
+                    
+                    const size = Math.random() * 10 + 5;
+                    petal.style.width = size + 'px';
+                    petal.style.height = size + 'px';
+                    
+                    petal.style.setProperty('--dx', (Math.random() * 100 - 50) + 'px');
+                    petal.style.setProperty('--dy', (Math.random() * 100 + 50) + 'px');
+                    petal.style.setProperty('--rotation', (Math.random() * 360) + 'deg');
+                    
+                    cursorContainer.appendChild(petal);
+                    setTimeout(() => petal.remove(), 1500);
+                }
+            });
+        }
+
+        /* === PHẦN 3: HOẠT ẢNH NHÂN VẬT === */
+        const charPurple = document.getElementById('char-purple');
+        const charOrange = document.getElementById('char-orange');
+        const charYellow = document.getElementById('char-yellow');
+        const charBlack = document.getElementById('char-black');
+        
+        if (charPurple && charOrange && charYellow && charBlack) {
+            const characters = [charPurple, charOrange, charYellow, charBlack];
+            const emailInput = document.getElementById('regEmail');
+            const passwordInput = document.getElementById('regPassword');
+            const confirmPasswordInput = document.getElementById('regConfirmPassword');
+            
+            let showPassword = false;
+            let lastMouseX = window.innerWidth / 2;
+            let lastMouseY = window.innerHeight / 2;
+
+            const hiddenSpan = document.createElement('span');
+            hiddenSpan.style.position = 'absolute';
+            hiddenSpan.style.visibility = 'hidden';
+            hiddenSpan.style.whiteSpace = 'pre';
+            document.body.appendChild(hiddenSpan);
+
+            const updateEyes = (targetX, targetY) => {
+                const isPasswordFocused = document.activeElement === passwordInput || document.activeElement === confirmPasswordInput;
+                
+                characters.forEach(char => {
+                    if (isPasswordFocused && !showPassword) {
+                        if (char === charPurple || char.classList.contains('eyes-closed')) return;
+                    }
+
+                    const rect = char.getBoundingClientRect();
+                    const centerX = rect.left + rect.width / 2;
+                    const centerY = rect.top + rect.height / 2;
+                    
+                    const angle = Math.atan2(targetY - centerY, targetX - centerX);
+                    
+                    const face = char.querySelector('.face');
+                    if (face) {
+                        const faceDist = Math.min(1, Math.hypot(targetX - centerX, targetY - centerY) / 300);
+                        const faceX = Math.cos(angle) * faceDist * 6;
+                        const faceY = Math.sin(angle) * faceDist * 6;
+                        face.style.setProperty('--face-x', `${faceX}px`);
+                        face.style.setProperty('--face-y', `${faceY}px`);
+                    }
+
+                    const charPupils = char.querySelectorAll('.pupil');
+                    charPupils.forEach(pupil => {
+                        const pDist = Math.min(3.5, Math.hypot(targetX - centerX, targetY - centerY) / 60);
+                        const px = Math.cos(angle) * pDist;
+                        const py = Math.sin(angle) * pDist;
+                        pupil.style.transform = `translate(${px}px, ${py}px)`;
+                    });
+                });
+            };
+
+            window.addEventListener('mousemove', (e) => {
+                lastMouseX = e.clientX;
+                lastMouseY = e.clientY;
+                if (document.activeElement !== emailInput && document.activeElement !== passwordInput && document.activeElement !== confirmPasswordInput) {
+                    updateEyes(lastMouseX, lastMouseY);
+                }
+            });
+
+            const trackInput = (input) => {
+                if (!input) return;
+                const style = window.getComputedStyle(input);
+                hiddenSpan.style.font = style.font;
+                hiddenSpan.style.letterSpacing = style.letterSpacing;
+                hiddenSpan.textContent = input.value.replace(/\s/g, '\u00a0'); 
+                const textWidth = hiddenSpan.getBoundingClientRect().width;
+                
+                const rect = input.getBoundingClientRect();
+                const paddingLeft = parseFloat(style.paddingLeft) || 0;
+                
+                const maxTextWidth = rect.width - paddingLeft * 2 - 20;
+                const progress = Math.min(1, textWidth / maxTextWidth);
+                document.documentElement.style.setProperty('--typing-progress', progress);
+                
+                const x = rect.left + paddingLeft + Math.min(textWidth, maxTextWidth) + 10;
+                const y = rect.top + rect.height / 2;
+                
+                updateEyes(x, y);
+            };
+
+            const updateStates = () => {
+                const isEmailFocused = document.activeElement === emailInput;
+                const isPasswordFocused = document.activeElement === passwordInput || document.activeElement === confirmPasswordInput;
+
+                document.documentElement.style.setProperty('--typing-progress', '0');
+                characters.forEach(char => {
+                    char.classList.remove('turned-back', 'look-email-purple', 'look-email-orange', 'look-email-yellow', 'look-email-black', 'eyes-closed');
+                    char.querySelector('.mouth').classList.remove('mouth-round');
+                });
+
+                if (isPasswordFocused) {
+                    if (!showPassword) {
+                        charPurple.classList.add('turned-back');
+                        characters.forEach(char => {
+                            if (char !== charPurple) char.classList.add('eyes-closed');
+                        });
+                    } else {
+                        trackInput(document.activeElement);
+                    }
+                } else if (isEmailFocused || (emailInput && emailInput.value.length > 0)) {
+                    charPurple.classList.add('look-email-purple');
+                    charOrange.classList.add('look-email-orange');
+                    charYellow.classList.add('look-email-yellow');
+                    charBlack.classList.add('look-email-black');
+                    
+                    characters.forEach(char => char.querySelector('.mouth').classList.add('mouth-round'));
+                    
+                    if (isEmailFocused) {
+                        trackInput(emailInput);
+                    } else {
+                        updateEyes(lastMouseX, lastMouseY);
+                    }
+                } else {
+                    updateEyes(lastMouseX, lastMouseY);
+                }
+            };
+
+            [emailInput, passwordInput, confirmPasswordInput].forEach(input => {
+                if (input) {
+                    input.addEventListener('focus', updateStates);
+                    input.addEventListener('input', updateStates);
+                    input.addEventListener('blur', () => {
+                        updateStates();
+                        if (input === emailInput && emailInput.value.length > 0) {
+                            const face = charOrange.querySelector('.face');
+                            if (face) {
+                                face.classList.add('face-nod');
+                                setTimeout(() => face.classList.remove('face-nod'), 400);
+                            }
+                        }
+                    });
+                }
+            });
+
+            const formDangKy = document.getElementById('registerForm');
+            if (formDangKy) {
+                formDangKy.addEventListener('submit', (e) => {
+                    if (passwordInput.value !== confirmPasswordInput.value) {
+                        characters.forEach(char => {
+                            const face = char.querySelector('.face');
+                            if (face) {
+                                face.classList.add('shake');
+                                setTimeout(() => face.classList.remove('shake'), 500);
+                            }
+                        });
+                    }
+                });
+            }
+        }
+
+        /* === PHẦN 2: XỬ LÝ ĐĂNG KÝ QUA BACKEND API === */
+        const formDangKy = document.getElementById('registerForm');
+        
+        if (!formDangKy) return;
+
+        formDangKy.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const phone = document.getElementById('regPhone') ? document.getElementById('regPhone').value.trim() : '';
+            const password = document.getElementById('regPassword').value;
+            const confirmPass = document.getElementById('regConfirmPassword').value;
+
+            if (password !== confirmPass) {
+                if (typeof showToast === 'function') {
+                    showToast('Mật khẩu nhập lại không khớp!', 'error');
+                } else {
+                    alert('Mật khẩu nhập lại không khớp!');
+                }
+                return;
+            }
+
+            if (password.length < 6) {
+                if (typeof showToast === 'function') {
+                    showToast('Mật khẩu phải có ít nhất 6 ký tự!', 'error');
+                } else {
+                    alert('Mật khẩu phải có ít nhất 6 ký tự!');
+                }
+                return;
+            }
+
+            const saveToLocal = () => {
+                let localUsers = JSON.parse(localStorage.getItem('csui_users')) || [];
+                if (!localUsers.some(u => u.email === email)) {
+                    localUsers.push({ email, password, role: 'Customer' });
+                    localStorage.setItem('csui_users', JSON.stringify(localUsers));
+                }
+            };
+
+            try {
+                if (typeof showToast === 'function') showToast('Đang tạo tài khoản...', 'info');
+                document.getElementById('btnSubmit').innerText = "Đang xử lý...";
+
+                // ========== GỌI BACKEND API ==========
+                const result = await AuthAPI.register(name, email, password, phone);
+
+                if (result.ok && result.data && result.data.success) {
+                    saveToLocal();
+                    if (typeof showToast === 'function') {
+                        showToast('Đăng ký thành công! Đang chuyển về trang chủ...', 'success');
+                    }
+                    setTimeout(() => {
+                        window.location.href = '../TrangChu.html';
+                    }, 1500);
+                    return;
+                }
+
+                // API trả lỗi (email đã tồn tại, thiếu thông tin...)
+                if (result.data && result.data.message) {
+                    if (typeof showToast === 'function') showToast(result.data.message, 'error');
+                    else alert(result.data.message);
+                    document.getElementById('btnSubmit').innerText = "Đăng Ký Ngay";
+                    return;
+                }
+            } catch (error) {
+                console.warn("API register error, trying offline fallback...", error);
+            }
+
+            // ========== FALLBACK: LOCAL STORAGE ==========
+            saveToLocal();
+            if (typeof showToast === 'function') {
+                showToast('Đăng ký thành công (Offline)! Đang chuyển hướng...', 'success');
+            } else {
+                alert('Đăng ký thành công (Offline)! Đang chuyển hướng...');
+            }
+            localStorage.setItem('csui_logged_in', 'true');
+            localStorage.setItem('jwtToken', 'local-offline-token');
+            localStorage.setItem('userRole', 'Customer');
+            localStorage.setItem('userEmail', email);
+            setTimeout(() => {
+                window.location.href = '../TrangChu.html';
+            }, 1500);
+        });
+    });
+    </script>
+</body>
+</html>

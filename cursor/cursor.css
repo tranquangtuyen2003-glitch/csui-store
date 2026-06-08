@@ -1,0 +1,22 @@
+/* === CSS CHO CON TRỎ CHUỘT TÙY CHỈNH === */
+.custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 30px;
+    height: 30px;
+    border: 2px solid #8C2F2F; /* Giữ màu đỏ chủ đạo của web */
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: top 0.1s ease-out, left 0.1s ease-out; 
+}
+
+/* Ẩn con trỏ mặc định */
+body {
+}
+
+/* Hiển thị lại con trỏ dạng bàn tay khi trỏ vào các nút/link */
+a, button, .product-image, .float-btn {
+}

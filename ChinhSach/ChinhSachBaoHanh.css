@@ -1,0 +1,154 @@
+.policy-hero {
+    background: linear-gradient(135deg, #111, #000);
+    color: #fff;
+    padding: 80px 0;
+    text-align: center;
+    border-bottom: 2px solid #ff9900;
+}
+
+.policy-hero h1 {
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.policy-hero p {
+    font-size: 14px;
+    color: #aaa;
+    max-width: 600px;
+    margin: 0 auto;
+    text-transform: none;
+    line-height: 1.6;
+}
+
+.policy-content {
+    padding: 80px 0;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.policy-section {
+    margin-bottom: 60px;
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: 900;
+    border-bottom: 2px solid #000;
+    padding-bottom: 12px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+body.dark-theme .section-title {
+    border-color: #ff9900;
+}
+
+.section-title i {
+    color: #ff9900;
+}
+
+.policy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+@media (max-width: 768px) {
+    .policy-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.policy-card {
+    background: #f9f9f9;
+    padding: 30px;
+    border-radius: 8px;
+    border-left: 4px solid #ff9900;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    transition: 0.3s;
+}
+
+body.dark-theme .policy-card {
+    background: #1a1a1a;
+    box-shadow: none;
+}
+
+.policy-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+}
+
+.policy-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.policy-card p {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.6;
+    text-transform: none;
+}
+
+body.dark-theme .policy-card p {
+    color: #aaa;
+}
+
+/* Timeline flow */
+.timeline {
+    position: relative;
+    padding-left: 30px;
+    border-left: 2px solid #eaeaea;
+    margin-left: 10px;
+}
+
+body.dark-theme .timeline {
+    border-color: #333;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -37px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ff9900;
+    border: 3px solid #fff;
+}
+
+body.dark-theme .timeline-item::before {
+    border-color: #121212;
+}
+
+.timeline-title {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.timeline-desc {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.6;
+    text-transform: none;
+}
+
+body.dark-theme .timeline-desc {
+    color: #aaa;
+}

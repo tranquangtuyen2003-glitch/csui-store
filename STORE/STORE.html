@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STORE - TEAM C SỦI</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../Head_Footer.css">
+    <link rel="stylesheet" href="./STORE.css">
+
+
+</head>
+
+<body>
+    <div id="sakura-cursor-container"></div>
+    
+    <div class="announcement-bar">
+        MIỄN PHÍ VẬN CHUYỂN CHO ĐƠN HÀNG TRÊN 1.000.000Đ
+    </div>
+
+   <header class="badhabits-header">
+        <div class="header-container">
+
+            <a href="../TrangChu.html" class="logo-box">
+                <span class="logo-main">C SỦI</span>
+                <span class="logo-sub">OFFICIAL STORE</span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="../MOST_POPULAR/MOST_POPULAR.html">MOST POPULAR</a>
+                <a href="../NEW_ARRIVALS/NEW_ARRIVALS.html">NEW ARRIVALS</a>
+
+                <div class="dropdown">
+                    <a href="#">CATALOG <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="../T-shirt/T-shirt.html">T-SHIRTS</a>
+                        <a href="../Hoodie/Hoodie.html">HOODIES</a>
+                        <a href="../Jackets/Jackets.html">JACKETS</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="#">COLLECTION <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="../Summer2024/Summer2024.html">SUMMER 2024</a>
+                        <a href="../Winter2023/Winter2023.html">WINTER 2023</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="#">INFORMATION <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="../CAREER/CAREER.html">CAREER</a>
+                        <a href="../STORE/STORE.html">STORE</a>
+                        <a href="../About_US/About_Us.html">About Us</a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="user-actions">
+                <button id="themeToggleBtn" class="search-btn" style="margin-right: 15px; font-size: 20px;" onclick="toggleTheme()">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Tìm kiếm...">
+                    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+                <a href="../DangNhap/DangNhap.html" id="authButton">ĐĂNG NHẬP</a>
+                <a href="../LichSuDonHang.html" id="historyButton">LỊCH SỬ</a>
+                <a href="../GioHang/GioHang.html">GIỎ HÀNG</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="full-layout" style="margin-top: 10px;margin-bottom: 10px; height: 600px;">
+
+        <div class="map-section">
+            <iframe id="main-map"
+                src="https://maps.google.com/maps?q=89%20Nguy%E1%BB%85n%20Tr%C3%A3i,%20Qu%E1%BA%ADn%201,%20TP.HCM&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                allowfullscreen="" loading="lazy" style="border: 1px solid #ccc; width: 100%; height: 100%;">
+            </iframe>
+        </div>
+
+        <div class="stores-section">
+            <h2 class="stores-title">ĐỊA CHỈ HỆ THỐNG</h2>
+
+            <div class="store-list">
+                <div class="store-card">
+                    <div class="store-name">TRỤ SỞ CÔNG TY (TP. HCM)</div>
+                    <div class="store-address">Số 89 Nguyễn Trãi, Phường Bến Thành, Quận 1, TP.HCM</div>
+                    <div class="store-phone">HOTLINE: +84 998877665</div>
+                    <button class="store-btn" onclick="showBranchMap(this, '89 Nguyễn Trãi, Quận 1, TP.HCM')">XEM BẢN ĐỒ</button>
+                    <div class="expanded-info">
+                        <p><strong>Hoạt động:</strong> 08:00 - 22:00 (Mở xuyên Lễ/Tết)</p>
+                        <a class="direct-map-link" href="#" target="_blank">DẪN TRỰC TIẾP ĐẾN GOOGLE MAPS</a>
+                    </div>
+                </div>
+
+                <div class="store-card">
+                    <div class="store-name">BIÊN HÒA - ĐỒNG NAI</div>
+                    <div class="store-address">Số 10 Huỳnh Văn Nghệ, Phường Bửu Long, Biên Hòa, Đồng Nai</div>
+                    <div class="store-phone">HOTLINE: +84 987654321</div>
+                    <button class="store-btn" onclick="showBranchMap(this, '10 Huỳnh Văn Nghệ, Bửu Long, Biên Hòa, Đồng Nai')">XEM BẢN ĐỒ</button>
+                    <div class="expanded-info">
+                        <p><strong>Hoạt động:</strong> 08:30 - 21:00 (Nghỉ Chủ Nhật)</p>
+                        <a class="direct-map-link" href="#" target="_blank">DẪN TRỰC TIẾP ĐẾN GOOGLE MAPS</a>
+                    </div>
+                </div>
+
+                <div class="store-card">
+                    <div class="store-name">HÀ NỘI</div>
+                    <div class="store-address">Số 123 Đường Cầu Giấy, Phường Quan Hoa, Quận Cầu Giấy, Hà Nội</div>
+                    <div class="store-phone">HOTLINE: +84 123456789</div>
+                    <button class="store-btn" onclick="showBranchMap(this, '123 Cầu Giấy, Hà Nội')">XEM BẢN ĐỒ</button>
+                    <div class="expanded-info">
+                        <p><strong>Hoạt động:</strong> 09:00 - 22:00 (Hàng Ngày)</p>
+                        <a class="direct-map-link" href="#" target="_blank">DẪN TRỰC TIẾP ĐẾN GOOGLE MAPS</a>
+                    </div>
+                </div>
+
+                <div class="store-card">
+                    <div class="store-name">ĐÀ NẴNG</div>
+                    <div class="store-address">Số 45 Lê Duẩn, Phường Hải Châu 1, Quận Hải Châu, Đà Nẵng</div>
+                    <div class="store-phone">HOTLINE: +84 112233445</div>
+                    <button class="store-btn" onclick="showBranchMap(this, '45 Lê Duẩn, Đà Nẵng')">XEM BẢN ĐỒ</button>
+                    <div class="expanded-info">
+                        <p><strong>Hoạt động:</strong> 08:00 - 22:00 (Hàng Ngày)</p>
+                        <a class="direct-map-link" href="#" target="_blank">DẪN TRỰC TIẾP ĐẾN GOOGLE MAPS</a>
+                    </div>
+                </div>
+
+                <div class="store-card">
+                    <div class="store-name">HẢI PHÒNG</div>
+                    <div class="store-address">Số 50 Tô Hiệu, Phường Trại Cau, Quận Lê Chân, Hải Phòng</div>
+                    <div class="store-phone">HOTLINE: +84 334455667</div>
+                    <button class="store-btn" onclick="showBranchMap(this, '50 Tô Hiệu, Hải Phòng')">XEM BẢN ĐỒ</button>
+                    <div class="expanded-info">
+                        <p><strong>Hoạt động:</strong> 08:00 - 21:00 (Hàng Ngày)</p>
+                        <a class="direct-map-link" href="#" target="_blank">DẪN TRỰC TIẾP ĐẾN GOOGLE MAPS</a>
+                    </div>
+                </div>
+
+                <div class="store-card">
+                    <div class="store-name">CẦN THƠ</div>
+                    <div class="store-address">Số 30 Đại Lộ Hòa Bình, Phường Tân An, Quận Ninh Kiều, Cần Thơ</div>
+                    <div class="store-phone">HOTLINE: +84 554433221</div>
+                    <button class="store-btn" onclick="showBranchMap(this, '30 Đại Lộ Hòa Bình, Cần Thơ')">XEM BẢN ĐỒ</button>
+                    <div class="expanded-info">
+                        <p><strong>Hoạt động:</strong> 07:30 - 21:30 (Mỗi Ngày)</p>
+                        <a class="direct-map-link" href="#" target="_blank">DẪN TRỰC TIẾP ĐẾN GOOGLE MAPS</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script src="../global.js"></script>
+
+    <script>
+        // Sửa lại hàm API để load Map trơn tru
+        function showBranchMap(btnClickObj, stringQueryAddress) {
+            const mapQuery = encodeURIComponent(stringQueryAddress);
+            const mapFrame = document.getElementById('main-map');
+            
+            // Xả lệnh nhồi link Map API chuẩn xác
+            const embedUrl = `https://maps.google.com/maps?q=${mapQuery}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+            mapFrame.src = embedUrl;
+
+            const directUrl = `https://maps.google.com/maps?q=${mapQuery}`;
+
+            const cacChiNhanh = document.querySelectorAll('.store-card');
+            cacChiNhanh.forEach(function (card) {
+                card.classList.remove('active-expand');
+            });
+
+            const chiNhanhDuocChon = btnClickObj.closest('.store-card');
+            chiNhanhDuocChon.classList.add('active-expand');
+
+            const directLinkAnchor = chiNhanhDuocChon.querySelector('.direct-map-link');
+            if(directLinkAnchor) directLinkAnchor.href = directUrl;
+        }
+
+        // Bật map link chính xác ngay khi load
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.store-card').forEach(card => {
+                const addr = card.querySelector('.store-address').innerText.trim();
+                const link = card.querySelector('.direct-map-link');
+                if (addr && link) {
+                    link.href = `https://maps.google.com/maps?q=${encodeURIComponent(addr)}`;
+                }
+            });
+        });
+    </script>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>VỀ TEAM C SỦI</h3>
+                <p>Đồ án môn học Thiết kế Web.</p>
+                <p>Đại học Lạc Hồng (LHU)</p>
+                <p>TP. Biên Hòa, Đồng Nai.</p>
+            </div>
+            <div class="footer-col">
+                <h3>CHÍNH SÁCH</h3>
+                <a href="#">Chính sách bảo mật</a>
+                <a href="#">Chính sách đổi trả</a>
+                <a href="#">Điều khoản dịch vụ</a>
+                <a href="#">FAQs</a>
+            </div>
+            <div class="footer-col">
+                <h3>MẠNG XÃ HỘI</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>ĐĂNG KÝ NHẬN TIN</h3>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Nhập email của bạn..." required>
+                    <button type="submit">GỬI</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>COPYRIGHT © 2026 TEAM C SỦI - LHU. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <script>
+        let createPetalGlobal; 
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('sakura-cursor-container');
+            if (container) {
+                const star = document.createElement('div');
+                star.classList.add('sakura-star');
+                container.appendChild(star);
+
+                function createPetal(x, y, isExplosion = false) {
+                    const petal = document.createElement('div');
+                    petal.classList.add('sakura-petal');
+                    petal.style.left = x + 'px';
+                    petal.style.top = y + 'px';
+                    const dx = isExplosion ? (Math.random() - 0.5) * 200 : (Math.random() - 0.5) * 100;
+                    const dy = isExplosion ? (Math.random() - 0.5) * 200 : (Math.random() * 100 + 50);
+                    const rotation = Math.random() * 360;
+                    petal.style.setProperty('--dx', `${dx}px`);
+                    petal.style.setProperty('--dy', `${dy}px`);
+                    petal.style.setProperty('--rotation', `${rotation}deg`);
+                    const size = Math.random() * 6 + 6; 
+                    petal.style.width = `${size}px`;
+                    petal.style.height = `${size}px`;
+                    container.appendChild(petal);
+                    petal.addEventListener('animationend', () => petal.remove());
+                }
+                createPetalGlobal = createPetal;
+
+                document.addEventListener('mousemove', (e) => {
+                    star.style.left = e.clientX + 'px';
+                    star.style.top = e.clientY + 'px';
+                    if (Math.random() < 0.15) createPetal(e.clientX, e.clientY);
+                });
+                initHoverExplosions(); 
+            }
+
+            document.addEventListener('mousemove', (e) => {
+                const magneticButtons = document.querySelectorAll('.store-btn, .search-btn');
+                magneticButtons.forEach(btn => {
+                    const rect = btn.getBoundingClientRect();
+                    const btnX = rect.left + rect.width / 2;
+                    const btnY = rect.top + rect.height / 2;
+                    const distance = Math.hypot(e.clientX - btnX, e.clientY - btnY);
+
+                    if (distance < 100) { 
+                        const x = (e.clientX - btnX) * 0.3;
+                        const y = (e.clientY - btnY) * 0.3;
+                        btn.style.transform = `translate(${x}px, ${y}px)`;
+                        btn.style.transition = 'none'; 
+                    } else { 
+                        btn.style.transform = `translate(0px, 0px)`;
+                        btn.style.transition = 'transform 0.3s ease, background-color 0.3s';
+                    }
+                });
+            });
+        });
+
+        function initHoverExplosions() {
+            if(!createPetalGlobal) return;
+            const clickables = document.querySelectorAll('a, button, .store-card');
+            clickables.forEach(item => {
+                if (!item.dataset.hasSakura) {
+                    item.dataset.hasSakura = 'true'; 
+                    item.addEventListener('mouseenter', (e) => {
+                        for (let i = 0; i < 15; i++) { createPetalGlobal(e.clientX, e.clientY, true); }
+                    });
+                }
+            });
+        }
+    </script>
+    
+</body>
+</html>

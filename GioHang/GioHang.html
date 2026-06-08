@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIỎ HÀNG - C SỦI OFFICIAL</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Dùng chung CSS của Trang Chủ cho Header/Footer -->
+    <link rel="stylesheet" href="../Head_Footer.css">
+    <link rel="stylesheet" href="../TrangChu.css">
+
+    <link rel="stylesheet" href="GioHang.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="badhabits-header premium-header">
+        <div class="header-container container">
+            <a href="../TrangChu.html" class="logo-box">
+                <span class="logo-main">C SỦI</span>
+                <span class="logo-sub">OFFICIAL STORE</span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="../SanPham.html">ALL PRODUCTS</a>
+                <div class="dropdown">
+                    <a href="#">CATALOG <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-menu" id="catalogMenu"></div>
+                </div>
+            </nav>
+
+            <div class="user-actions">
+                <button id="themeToggleBtn" class="action-icon" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i></button>
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="TÌM KIẾM...">
+                    <button class="action-icon search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+                <a href="../DangNhap/DangNhap.html" id="authButton" class="action-icon"><i class="fa-regular fa-user"></i></a>
+                <a href="../GioHang/GioHang.html" class="cart-icon-wrapper action-icon">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count-badge cart-count" id="globalCartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container cart-page" data-aos="fade-in">
+        <h1 class="cart-title">GIỎ HÀNG CỦA BẠN</h1>
+
+        <div class="cart-container" id="cartContainer">
+            <!-- Nội dung giỏ hàng đổ bằng JS -->
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <!-- Đã được tối ưu ở TrangChu.css -->
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3 class="footer-brand">C SỦI OFFICIAL</h3>
+                <p>Thương hiệu thời trang định hình phong cách cá nhân.</p>
+            </div>
+        </div>
+        <div class="footer-bottom container text-center">
+            <p>COPYRIGHT © 2026 TEAM C SỦI - LHU. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../api.js"></script>
+    <script src="../mockData.js"></script>
+    <script src="../global.js"></script>
+
+    <script>
+        AOS.init({ once: true });
+
+        let serverCartItems = []; // Lưu cart items từ server (để dùng cho update/delete)
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await renderCart();
+        });
+
+        async function renderCart() {
+            const cartContainer = document.getElementById('cartContainer');
+            let cartItems = [];
+            let useServer = false;
+
+            // Ưu tiên lấy từ server nếu đã đăng nhập
+            if (isLoggedIn()) {
+                try {
+                    const result = await CartAPI.get();
+                    if (result.ok && result.data && result.data.success) {
+                        serverCartItems = result.data.data.items;
+                        cartItems = serverCartItems.map(item => ({
+                            id: item.product_id,
+                            cartItemId: item.id, // ID trong bảng Cart (dùng cho update/delete)
+                            name: item.name,
+                            price: item.price,
+                            image: item.image,
+                            size: item.size,
+                            quantity: item.quantity,
+                            is_available: item.is_available,
+                        }));
+                        useServer = true;
+                        console.log('✅ Đã tải giỏ hàng từ server');
+                    }
+                } catch (err) {
+                    console.warn('⚠️ Không lấy được giỏ hàng từ server, dùng localStorage');
+                }
+            }
+
+            // Fallback: localStorage
+            if (!useServer) {
+                cartItems = JSON.parse(localStorage.getItem('csui_cart')) || [];
+            }
+
+            if (cartItems.length === 0) {
+                cartContainer.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <h3>GIỎ HÀNG TRỐNG</h3>
+                        <p class="mb-4">Bạn chưa có sản phẩm nào trong giỏ hàng.</p>
+                        <a href="../SanPham.html" class="continue-shopping">TIẾP TỤC MUA SẮM</a>
+                    </div>
+                `;
+                return;
+            }
+
+            let totalMoney = 0;
+            
+            let html = `
+                <div class="cart-items-wrapper">
+                    <table class="cart-table">
+                        <thead>
+                            <tr>
+                                <th>SẢN PHẨM</th>
+                                <th>ĐƠN GIÁ</th>
+                                <th>SỐ LƯỢNG</th>
+                                <th>THÀNH TIỀN</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+            cartItems.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                totalMoney += itemTotal;
+
+                // Sử dụng data attribute để lưu cartItemId cho server operations
+                const dataAttr = item.cartItemId ? `data-cart-id="${item.cartItemId}"` : '';
+
+                html += `
+                    <tr class="cart-item" ${dataAttr}>
+                        <td>
+                            <div class="item-info">
+                                <a href="../ChiTiet/ChiTiet.html?id=${item.id}">
+                                    <img src="${getCartItemImgPath(item.image)}" alt="${item.name}" class="item-img" onerror="this.src='https://via.placeholder.com/100x120'">
+                                </a>
+                                <div class="item-details">
+                                    <h4><a href="../ChiTiet/ChiTiet.html?id=${item.id}" style="color:inherit; text-decoration:none;">${item.name}</a></h4>
+                                    <p>Size: ${item.size}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="item-price">${item.price.toLocaleString('vi-VN')}đ</td>
+                        <td>
+                            <div class="quantity-control">
+                                <button onclick="changeQuantity(${index}, -1, ${item.cartItemId || 0})">-</button>
+                                <input type="text" value="${item.quantity}" readonly>
+                                <button onclick="changeQuantity(${index}, 1, ${item.cartItemId || 0})">+</button>
+                            </div>
+                        </td>
+                        <td class="item-total">${itemTotal.toLocaleString('vi-VN')}đ</td>
+                        <td>
+                            <button class="btn-remove" onclick="removeItem(${index}, ${item.cartItemId || 0})" title="Xóa sản phẩm"><i class="fa-solid fa-trash-can"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += `
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="order-summary">
+                    <h3 class="summary-title">TỔNG ĐƠN HÀNG</h3>
+                    <div class="summary-row">
+                        <span>Tạm tính:</span>
+                        <span>${totalMoney.toLocaleString('vi-VN')}đ</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Phí vận chuyển:</span>
+                        <span>0đ (Miễn phí)</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>TỔNG CỘNG:</span>
+                        <span style="color: #ff9900;">${totalMoney.toLocaleString('vi-VN')}đ</span>
+                    </div>
+                    
+                    <div id="checkoutForm" style="margin-top: 15px; display: none;">
+                        <input type="text" id="shippingAddress" placeholder="Nhập địa chỉ giao hàng..." style="width: 100%; padding: 10px; border: 1px solid #ddd; margin-bottom: 10px; font-family: 'Inter';">
+                        <textarea id="orderNote" placeholder="Ghi chú cho đơn hàng (không bắt buộc)" style="width: 100%; padding: 10px; border: 1px solid #ddd; margin-bottom: 10px; font-family: 'Inter'; height: 60px; resize: vertical;"></textarea>
+                        <select id="paymentMethod" style="width: 100%; padding: 10px; border: 1px solid #ddd; margin-bottom: 10px; font-family: 'Inter';">
+                            <option value="COD">Thanh toán khi nhận hàng (COD)</option>
+                            <option value="banking">Chuyển khoản ngân hàng</option>
+                            <option value="momo">Ví MoMo</option>
+                        </select>
+                        <button class="checkout-btn" onclick="submitOrder()" style="width:100%; cursor:pointer;">XÁC NHẬN ĐẶT HÀNG</button>
+                    </div>
+                    
+                    <a href="#" class="checkout-btn magnetic-btn" id="btnCheckout" onclick="checkout(event)">TIẾN HÀNH THANH TOÁN</a>
+                </div>
+            `;
+
+            cartContainer.innerHTML = html;
+        }
+
+        async function changeQuantity(index, delta, cartItemId) {
+            if (isLoggedIn() && cartItemId) {
+                // Server-side: lấy số lượng hiện tại và cập nhật
+                const currentItem = serverCartItems[index];
+                if (currentItem) {
+                    const newQty = currentItem.quantity + delta;
+                    if (newQty < 1) return;
+                    await CartAPI.update(cartItemId, newQty);
+                }
+            } else {
+                // localStorage
+                let cart = JSON.parse(localStorage.getItem('csui_cart')) || [];
+                if (cart[index]) {
+                    cart[index].quantity += delta;
+                    if (cart[index].quantity < 1) cart[index].quantity = 1;
+                    localStorage.setItem('csui_cart', JSON.stringify(cart));
+                }
+            }
+            await renderCart();
+            updateCartUI();
+        }
+
+        async function removeItem(index, cartItemId) {
+            if (isLoggedIn() && cartItemId) {
+                await CartAPI.remove(cartItemId);
+            } else {
+                let cart = JSON.parse(localStorage.getItem('csui_cart')) || [];
+                cart.splice(index, 1);
+                localStorage.setItem('csui_cart', JSON.stringify(cart));
+            }
+            showToast('Đã xóa sản phẩm khỏi giỏ hàng', 'info');
+            await renderCart();
+            updateCartUI();
+        }
+
+        function checkout(e) {
+            e.preventDefault();
+            const logged = localStorage.getItem('csui_logged_in');
+            if (logged !== 'true') {
+                showToast('Vui lòng ĐĂNG NHẬP để thanh toán!', 'error');
+                setTimeout(() => window.location.href = '../DangNhap/DangNhap.html', 1500);
+            } else {
+                // Hiển form nhập địa chỉ
+                document.getElementById('checkoutForm').style.display = 'block';
+                document.getElementById('btnCheckout').style.display = 'none';
+                document.getElementById('shippingAddress').focus();
+            }
+        }
+
+        async function submitOrder() {
+            const address = document.getElementById('shippingAddress').value.trim();
+            const note = document.getElementById('orderNote').value.trim();
+            const paymentMethod = document.getElementById('paymentMethod').value;
+
+            if (!address) {
+                showToast('Vui lòng nhập địa chỉ giao hàng!', 'error');
+                return;
+            }
+
+            // Chuẩn bị danh sách items
+            let orderItems = [];
+
+            if (isLoggedIn() && serverCartItems.length > 0) {
+                orderItems = serverCartItems.map(item => ({
+                    product_id: item.product_id,
+                    size: item.size,
+                    quantity: item.quantity,
+                }));
+            } else {
+                const localCart = JSON.parse(localStorage.getItem('csui_cart')) || [];
+                orderItems = localCart.map(item => ({
+                    product_id: item.id,
+                    size: item.size,
+                    quantity: item.quantity,
+                }));
+            }
+
+            if (orderItems.length === 0) {
+                showToast('Giỏ hàng trống!', 'error');
+                return;
+            }
+
+            showToast('Đang xử lý đơn hàng...', 'info');
+
+            try {
+                const result = await OrderAPI.create(orderItems, address, paymentMethod, note);
+                if (result.ok && result.data && result.data.success) {
+                    // Xóa giỏ hàng local
+                    localStorage.removeItem('csui_cart');
+                    updateCartUI();
+                    showToast(`Đặt hàng thành công! Mã đơn: #${result.data.data.orderId}`, 'success');
+                    setTimeout(() => {
+                        window.location.href = '../LichSuDonHang.html';
+                    }, 2000);
+                } else {
+                    showToast(result.data?.message || 'Lỗi đặt hàng!', 'error');
+                }
+            } catch (err) {
+                showToast('Lỗi kết nối server. Vui lòng thử lại!', 'error');
+            }
+        }
+    </script>
+</body>
+</html>

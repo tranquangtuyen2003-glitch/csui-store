@@ -1,0 +1,193 @@
+/* =========================================================
+   --- CSS DÀNH RIÊNG CHO TRANG BỘ SƯU TẬP (SUMMER 2024) --- 
+   ========================================================= */
+
+.product-page-main {
+    margin-top: 20px;
+    margin-bottom: 60px;
+}
+
+/* === CSS CHO BREADCRUMB === */
+.breadcrumb {
+    font-size: 11px; 
+    color: #999; 
+    margin-bottom: 20px; 
+    font-weight: 700; 
+}
+.breadcrumb a {
+    color: #999; 
+    text-decoration: none; 
+    transition: 0.3s; 
+}
+.breadcrumb a:hover { color: #000; }
+.breadcrumb span { color: #000; }
+
+/* === CSS CHO THANH BỘ LỌC === */
+.filter-bar {
+    border-top: 1px solid #eaeaea; 
+    border-bottom: 1px solid #eaeaea; 
+    padding: 15px 0; 
+    margin-bottom: 30px; 
+    font-size: 11px; 
+    font-weight: 700; 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    cursor: pointer; 
+    color: #666; 
+}
+.filter-bar:hover { color: #000; }
+
+/* === BỐ CỤC LƯỚI SẢN PHẨM === */
+.product-grid {
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px; 
+}
+
+/* Khung bọc riêng từng sản phẩm */
+.product-card {
+    display: flex; 
+    flex-direction: column; 
+    height: 100%; /* Căng đều chiều cao với các thẻ khác trong cùng một hàng */
+}
+
+/* Khung vuông nền xám chứa ảnh */
+.product-image {
+    background-color: #f5f5f5; 
+    position: relative; 
+    width: 100%; /* Đảm bảo khung bung hết chiều ngang của cột */
+    aspect-ratio: 1 / 1; /* Bắt buộc khung ảnh phải là hình vuông 1:1 */
+    overflow: hidden; /* Cực kỳ quan trọng: Cắt bỏ phần ảnh thừa lồi ra ngoài khung */
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    cursor: pointer; 
+    transition: 0.3s; 
+}
+.product-image:hover {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+}
+
+/* Ép ảnh lấp đầy khung vuông */
+.product-image img {
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; /* Phóng to/thu nhỏ ảnh để lấp đầy kín khung vuông mà không bị méo hình */
+    transition: 0.3s ease; 
+}
+
+/* Nhãn Badge góc trái (SIGNATURE, HOT, TREND, NEW ARRIVAL) */
+.badge {
+    position: absolute; 
+    top: 10px; 
+    left: 10px; 
+    padding: 4px 8px; 
+    font-size: 10px; 
+    font-weight: 700; 
+    color: #fff; /* Đổi sang màu trắng để nổi bật và không bị chói mắt */
+    background-color: #333; /* Màu mặc định nếu HTML không có style inline */
+    border-radius: 3px; /* Bo góc cực nhẹ để khối bớt gắt */
+    letter-spacing: 0.5px; /* Giãn chữ ra một chút cho thoáng mắt */
+    z-index: 2;
+}
+
+/* Khu vực thông tin tên, giá, nút mua */
+.product-details {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: flex-start; 
+    padding-top: 15px; 
+    flex-grow: 1; /* Ép phần chữ giãn đều ra để các nút mua hàng luôn nằm ngang hàng với nhau */
+}
+
+.product-info-left {
+    display: flex; 
+    flex-direction: column; 
+    gap: 6px; 
+}
+
+.product-title {
+    font-size: 11px; 
+    font-weight: 700; 
+    cursor: pointer; 
+}
+.product-title:hover { color: #8C2F2F; }
+
+.product-price {
+    font-size: 11px; 
+    font-weight: 400; 
+    color: #333; 
+}
+
+/* Nút thêm vào giỏ hàng */
+.add-to-cart-btn {
+    background: none; 
+    border: none; 
+    font-size: 14px; 
+    cursor: pointer; 
+    color: #000; 
+    transition: 0.3s; 
+}
+.add-to-cart-btn:hover { 
+    color: #8C2F2F; 
+    transform: scale(1.2); 
+}
+
+/* === CÁC NÚT TRÔI NỔI BÊN PHẢI === */
+.floating-actions {
+    position: fixed; 
+    bottom: 105px; 
+    right: 35px; 
+    display: flex;
+    flex-direction: column; 
+    gap: 10px; 
+    z-index: 1000; 
+}
+
+.float-btn {
+    width: 45px; 
+    height: 45px; 
+    border-radius: 50%; 
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+    color: #fff; 
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); 
+    position: relative; 
+    transition: 0.3s;
+}
+.float-btn:hover { transform: translateY(-5px); }
+
+.float-cart { background: #000; font-size: 18px; }
+.cart-count {
+    position: absolute; 
+    top: -5px; 
+    right: -5px; 
+    background: #000; 
+    color: #fff; 
+    border: 2px solid #fff; 
+    font-size: 10px; 
+    width: 20px; 
+    height: 20px; 
+    border-radius: 50%; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+}
+
+.float-zalo { background: #0068FF; font-size: 11px; font-weight: 900; }
+
+/* === KỸ THUẬT RESPONSIVE === */
+@media (max-width: 1024px) { 
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) { 
+    .product-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ĐĂNG NHẬP - TEAM C SỦI</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../Head_Footer.css">
+    <link rel="stylesheet" href="DangNhap.css">
+
+
+</head>
+
+<body>
+    <div id="sakura-cursor-container"></div>
+
+    <div class="announcement-bar">
+        MIỄN PHÍ VẬN CHUYỂN CHO ĐƠN HÀNG TRÊN 1.000.000Đ
+    </div>
+
+   <header class="badhabits-header">
+        <div class="header-container">
+
+            <a href="../TrangChu.html" class="logo-box">
+                <span class="logo-main">C SỦI</span>
+                <span class="logo-sub">OFFICIAL STORE</span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="../MOST_POPULAR/MOST_POPULAR.html">MOST POPULAR</a>
+                <a href="../NEW_ARRIVALS/NEW_ARRIVALS.html">NEW ARRIVALS</a>
+
+                <div class="dropdown">
+                    <a href="#">CATALOG <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="../T-shirt/T-shirt.html">T-SHIRTS</a>
+                        <a href="../Hoodie/Hoodie.html">HOODIES</a>
+                        <a href="../Jackets/Jackets.html">JACKETS</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="#">COLLECTION <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="../Summer2024/Summer2024.html">SUMMER 2024</a>
+                        <a href="../Winter2023/Winter2023.html">WINTER 2023</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="#">INFORMATION <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="../CAREER/CAREER.html">CAREER</a>
+                        <a href="../STORE/STORE.html">STORE</a>
+                        <a href="../About_US/About_Us.html">About Us</a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="user-actions">
+                <button id="themeToggleBtn" class="search-btn" style="margin-right: 15px; font-size: 20px;" onclick="toggleTheme()">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Tìm kiếm...">
+                    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+                <a href="../DangNhap/DangNhap.html" id="authButton">ĐĂNG NHẬP</a>
+                <a href="../LichSuDonHang.html" id="historyButton">LỊCH SỬ</a>
+                <a href="../GioHang/GioHang.html">GIỎ HÀNG</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="login-main-section">
+        <div class="login-container">
+            <!-- Cột trái: Khu vực Hoạt ảnh Nhân vật -->
+            <div class="login-left">
+                <div id="stage-container" class="character-stage">
+                    <!-- Nhân vật Tím (Cao) -->
+                    <div id="char-purple" class="character">
+                        <div class="face">
+                            <div class="flex" style="display: flex;">
+                                <div class="eye-socket"><div class="pupil"></div></div>
+                                <div class="eye-socket"><div class="pupil"></div></div>
+                            </div>
+                            <div class="mouth"></div>
+                        </div>
+                        <div class="back"></div>
+                    </div>
+
+                    <!-- Nhân vật Cam (Bán nguyệt) -->
+                    <div id="char-orange" class="character">
+                        <div class="face" style="padding-top: 1rem;">
+                            <div class="flex" style="display: flex;">
+                                <div class="eye-socket"><div class="pupil"></div></div>
+                                <div class="eye-socket"><div class="pupil"></div></div>
+                            </div>
+                            <div class="mouth"></div>
+                        </div>
+                    </div>
+
+                    <!-- Nhân vật Đen (Nhỏ) -->
+                    <div id="char-black" class="character">
+                        <div class="face" style="padding-top: 1.25rem;">
+                            <div class="flex" style="display: flex;">
+                                <div class="eye-socket"><div class="pupil"></div></div>
+                                <div class="eye-socket"><div class="pupil"></div></div>
+                            </div>
+                            <div class="mouth"></div>
+                        </div>
+                    </div>
+
+                    <!-- Nhân vật Vàng (Vừa) -->
+                    <div id="char-yellow" class="character">
+                        <div class="face" style="padding-top: 1.5rem;">
+                            <div class="flex" style="display: flex;">
+                                <div class="eye-socket"><div class="pupil"></div></div>
+                                <div class="eye-socket"><div class="pupil"></div></div>
+                            </div>
+                            <div class="mouth"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cột phải: Form Đăng nhập -->
+            <div class="login-right">
+                <h2 class="login-title">Team C Sủi Official Store</h2>
+
+                <button class="social-btn google-btn">
+                    <i class="fa-brands fa-google"></i> Tiếp tục với Google
+                </button>
+                <button class="social-btn apple-btn">
+                    <i class="fa-brands fa-apple"></i> Tiếp tục với Apple
+                </button>
+
+                <div class="divider">
+                    <span>Hoặc</span>
+                </div>
+
+                <form class="login-form" id="loginForm">
+                     <!-- <p id="error">Vui lòng điền đầy đủ thông tin trước khi đăng nhập!</p> -->
+                    <input type="email" id="emailInput" placeholder="Nhập địa chỉ Email (VD: na@gmail.com)" required
+                        style="width: 100%; padding: 12px; border: 1px solid #ddd; font-family: 'Inter', sans-serif;">
+
+                    <input type="password" id="passwordInput" placeholder="Nhập mật khẩu" required
+                        style="margin-top: 15px; width: 100%; padding: 12px; border: 1px solid #ddd; font-family: 'Inter', sans-serif;">
+
+                    <button type="submit" class="submit-btn" style="margin-top: 20px;" onclick="login()" id="DangNhap">Đăng Nhập</button>
+
+                    <div style="display: flex; justify-content: space-between; margin-top: 15px; font-size: 14px;">
+                        <a href="#" style="color: #666; text-decoration: underline;">Quên mật khẩu?</a>
+                        <a href="../DangNhap/DangKy.html"
+                            style="color: #000; font-weight: bold; text-decoration: underline;">Chưa có tài khoản? Đăng ký
+                            ngay</a>
+                    </div>
+                </form>
+
+                <div style="margin-top: 20px; text-align: center;">
+                    <a href="../TrangChu.html" class="back-link">Quay lại và tiếp tục mua hàng</a>
+                </div>
+
+                <div class="login-footer">
+                    Powered by <strong>Team C Sủi</strong>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-bottom container">
+            <p>COPYRIGHT © 2026 TEAM C SỦI - LHU. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+   <script src="../api.js"></script>
+   <script src="./DangNhap.js"></script>
+
+    <script src="../global.js"></script>
+
+    <script>
+        // ==========================================
+        // XỬ LÝ LOGIC ĐĂNG NHẬP QUA BACKEND API
+        // ==========================================
+        // Giữ tài khoản local làm fallback khi backend tắt
+        let localUsers = JSON.parse(localStorage.getItem('csui_users'));
+        if (!localUsers) {
+            localUsers = [
+                { email: "admin@gmail.com", password: "123", role: "Admin" },
+                { email: "user@gmail.com", password: "123", role: "Customer" }
+            ];
+            localStorage.setItem('csui_users', JSON.stringify(localUsers));
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const emailValue = document.getElementById('emailInput').value.trim();
+            const passValue = document.getElementById('passwordInput').value;
+
+            if (typeof showToast === 'function') {
+                showToast('Đang kiểm tra thông tin...', 'info');
+            }
+
+            // ========== GỌI BACKEND API ==========
+            try {
+                const result = await AuthAPI.login(emailValue, passValue);
+
+                if (result.ok && result.data && result.data.success) {
+                    // Đăng nhập thành công qua API
+                    const user = result.data.user;
+                    const role = localStorage.getItem('userRole');
+                    const msg = `Chào mừng trở lại, ${user.name}! (Quyền: ${role})`;
+
+                    if (typeof showToast === 'function') {
+                        showToast(msg, 'success');
+                    } else {
+                        alert(msg);
+                    }
+
+                    // Đồng bộ giỏ hàng & yêu thích từ localStorage lên server
+                    await syncAfterLogin();
+
+                    // Phân luồng điều hướng
+                    setTimeout(() => {
+                        if (role === 'Admin') {
+                            window.location.href = '../Admin/Admin.html';
+                        } else {
+                            window.location.href = '../TrangChu.html';
+                        }
+                    }, 1000);
+                    return;
+                }
+
+                // API trả lỗi (sai mật khẩu, email không tồn tại...)
+                if (result.ok === false && result.data && result.data.message) {
+                    // Thử fallback local trước khi báo lỗi
+                    const localFallback = tryLocalLogin(emailValue, passValue);
+                    if (localFallback) return;
+
+                    if (typeof showToast === 'function') {
+                        showToast(result.data.message, 'error');
+                    } else {
+                        alert(result.data.message);
+                    }
+                    return;
+                }
+            } catch (err) {
+                console.warn('API login error, trying local fallback:', err);
+            }
+
+            // ========== FALLBACK: LOCAL STORAGE ==========
+            tryLocalLogin(emailValue, passValue);
+        });
+
+        /**
+         * Đăng nhập fallback bằng localStorage khi API không khả dụng
+         */
+        function tryLocalLogin(email, password) {
+            const currentLocalUsers = JSON.parse(localStorage.getItem('csui_users')) || [];
+            const validUser = currentLocalUsers.find(u => u.email === email && u.password === password);
+
+            if (validUser) {
+                localStorage.setItem('csui_logged_in', 'true');
+                localStorage.setItem('jwtToken', 'local-offline-token');
+                localStorage.setItem('userRole', validUser.role);
+                localStorage.setItem('userEmail', validUser.email);
+
+                const msg = `Đăng nhập thành công (Offline) với quyền ${validUser.role}!`;
+                if (typeof showToast === 'function') {
+                    showToast(msg, 'success');
+                } else {
+                    alert(msg);
+                }
+
+                setTimeout(() => {
+                    if (validUser.role === 'Admin') {
+                        window.location.href = '../Admin/Admin.html';
+                    } else {
+                        window.location.href = '../TrangChu.html';
+                    }
+                }, 1000);
+                return true;
+            }
+
+            if (typeof showToast === 'function') {
+                showToast('Sai email hoặc mật khẩu!', 'error');
+            } else {
+                alert('Sai email hoặc mật khẩu!');
+            }
+            return false;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C SỦI ADMIN DASHBOARD</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="Admin.css">
+</head>
+<body>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <nav id="sidebar">
+        <div class="sidebar-brand">
+            <h3>C SỦI ADMIN</h3>
+            <span>Management System</span>
+        </div>
+        <div class="nav flex-column nav-pills mt-4" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+            <a class="nav-link active" id="v-pills-dashboard-tab" data-bs-toggle="pill" data-bs-target="#v-pills-dashboard" type="button" role="tab" aria-controls="v-pills-dashboard" aria-selected="true">
+                <i class="fa-solid fa-chart-pie"></i> Tổng Quan
+            </a>
+            <a class="nav-link" id="v-pills-products-tab" data-bs-toggle="pill" data-bs-target="#v-pills-products" type="button" role="tab" aria-controls="v-pills-products" aria-selected="false">
+                <i class="fa-solid fa-shirt"></i> Quản Lý Sản Phẩm
+            </a>
+            <a class="nav-link" id="v-pills-orders-tab" data-bs-toggle="pill" data-bs-target="#v-pills-orders" type="button" role="tab" aria-controls="v-pills-orders" aria-selected="false">
+                <i class="fa-solid fa-box-open"></i> Quản Lý Đơn Hàng
+            </a>
+            <a class="nav-link" id="v-pills-customers-tab" data-bs-toggle="pill" data-bs-target="#v-pills-customers" type="button" role="tab" aria-controls="v-pills-customers" aria-selected="false">
+                <i class="fa-solid fa-users"></i> Khách Hàng
+            </a>
+        </div>
+        <div class="position-absolute bottom-0 w-100 p-3 border-top border-secondary">
+            <a href="../TrangChu.html" class="nav-link text-white p-0">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> Trở về Cửa hàng
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div id="content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <button id="sidebarToggle" class="d-md-none"><i class="fa-solid fa-bars"></i></button>
+            <button id="sidebarToggleDesktop" class="d-none d-md-block"><i class="fa-solid fa-bars"></i></button>
+            
+            <div class="d-flex align-items-center gap-2">
+                <img src="https://ui-avatars.com/api/?name=Admin&background=212529&color=fff" class="rounded-circle" width="40" alt="Admin">
+                <span class="fw-bold d-none d-sm-inline">Quản Trị Viên</span>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <div class="container-fluid p-4 flex-grow-1">
+            <div class="tab-content" id="v-pills-tabContent">
+                
+                <!-- Dashboard Tab -->
+                <div class="tab-pane fade show active" id="v-pills-dashboard" role="tabpanel" aria-labelledby="v-pills-dashboard-tab">
+                    <h2 class="fw-bold text-uppercase mb-4">Tổng Quan Hệ Thống</h2>
+                    
+                    <!-- Stats Grid -->
+                    <div class="row g-4 mb-4">
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card stat-card h-100 p-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="stat-icon bg-primary bg-opacity-10 text-primary">
+                                        <i class="fa-solid fa-box"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="fw-bold mb-0" id="statTotalProds">0</h3>
+                                        <p class="text-muted fw-bold text-uppercase mb-0" style="font-size: 12px;">Tổng Sản Phẩm</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card stat-card h-100 p-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="stat-icon bg-success bg-opacity-10 text-success">
+                                        <i class="fa-solid fa-check-double"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="fw-bold mb-0">124</h3>
+                                        <p class="text-muted fw-bold text-uppercase mb-0" style="font-size: 12px;">Đơn Thành Công</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card stat-card h-100 p-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="stat-icon bg-warning bg-opacity-10 text-warning">
+                                        <i class="fa-solid fa-truck-fast"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="fw-bold mb-0">5</h3>
+                                        <p class="text-muted fw-bold text-uppercase mb-0" style="font-size: 12px;">Đơn Đang Xử Lý</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card stat-card h-100 p-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="stat-icon bg-danger bg-opacity-10 text-danger">
+                                        <i class="fa-solid fa-wallet"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="fw-bold mb-0">32.5M</h3>
+                                        <p class="text-muted fw-bold text-uppercase mb-0" style="font-size: 12px;">Doanh Thu Tháng</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Area -->
+                    <div class="row g-4">
+                        <div class="col-lg-8">
+                            <div class="card border-0 shadow-sm rounded-3 h-100">
+                                <div class="card-header bg-white border-bottom-0 pt-4 pb-0">
+                                    <h5 class="fw-bold">Biểu Đồ Doanh Thu 6 Tháng Gần Nhất</h5>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="revenueChart" height="250"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card border-0 shadow-sm rounded-3 h-100">
+                                <div class="card-header bg-white border-bottom-0 pt-4 pb-0">
+                                    <h5 class="fw-bold">Trạng Thái Đơn Hàng</h5>
+                                </div>
+                                <div class="card-body d-flex justify-content-center align-items-center">
+                                    <canvas id="orderStatusChart" height="250"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Tab -->
+                <div class="tab-pane fade" id="v-pills-products" role="tabpanel" aria-labelledby="v-pills-products-tab">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="fw-bold text-uppercase mb-0">Quản Lý Kho Hàng</h2>
+                        <button class="btn btn-dark fw-bold px-4" onclick="openAddModal()">
+                            <i class="fa-solid fa-plus me-2"></i> THÊM SẢN PHẨM
+                        </button>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-3">
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="ps-4">Hình Ảnh</th>
+                                            <th>Tên Sản Phẩm</th>
+                                            <th>Giá Bán</th>
+                                            <th>Trạng Thái</th>
+                                            <th class="pe-4 text-end">Hành Động</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminProductTable">
+                                        <tr><td colspan="5" class="text-center py-4">Đang tải dữ liệu...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orders Tab -->
+                <div class="tab-pane fade" id="v-pills-orders" role="tabpanel" aria-labelledby="v-pills-orders-tab">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="fw-bold text-uppercase mb-0">Quản Lý Đơn Hàng</h2>
+                        <select class="form-select" id="orderStatusFilter" style="width: 200px;">
+                            <option value="">Tất cả trạng thái</option>
+                            <option value="pending">Đang xử lý</option>
+                            <option value="confirmed">Đã xác nhận</option>
+                            <option value="shipping">Đang giao</option>
+                            <option value="delivered">Đã giao</option>
+                            <option value="cancelled">Đã hủy</option>
+                        </select>
+                    </div>
+                    <div class="card border-0 shadow-sm rounded-3">
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="ps-4">Mã ĐH</th>
+                                            <th>Khách hàng</th>
+                                            <th>Tổng tiền</th>
+                                            <th>Thanh toán</th>
+                                            <th>Trạng thái</th>
+                                            <th>Ngày đặt</th>
+                                            <th class="pe-4 text-end">Hành Động</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminOrderTable">
+                                        <tr><td colspan="7" class="text-center py-4">Đang tải dữ liệu...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customers Tab -->
+                <div class="tab-pane fade" id="v-pills-customers" role="tabpanel" aria-labelledby="v-pills-customers-tab">
+                    <h2 class="fw-bold text-uppercase mb-4">Danh Sách Tài Khoản</h2>
+                    <div class="card border-0 shadow-sm rounded-3">
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="ps-4">ID</th>
+                                            <th>Tên khách hàng</th>
+                                            <th>Email</th>
+                                            <th>SĐT</th>
+                                            <th>Số đơn</th>
+                                            <th>Tổng chi tiêu</th>
+                                            <th>Ngày đăng ký</th>
+                                            <th class="pe-4 text-end">Trạng thái</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminCustomerTable">
+                                        <tr><td colspan="8" class="text-center py-4">Đang tải dữ liệu...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div class="modal fade" id="addModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title fw-bold text-uppercase">Thêm Sản Phẩm Mới</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="addProductForm">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Tên Sản Phẩm *</label>
+                            <input type="text" class="form-control" id="addName" required placeholder="VD: Áo Thun C Sủi Basic">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Giá Bán (VNĐ) *</label>
+                            <input type="number" class="form-control" id="addPrice" required placeholder="VD: 350000">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Danh Mục *</label>
+                            <select class="form-select" id="addCategory" required>
+                                <option value="">-- Đang tải danh mục --</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Đường Dẫn Ảnh (Image URL) *</label>
+                            <input type="url" class="form-control" id="addImg" required placeholder="VD: https://link-anh.com/ao.jpg">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Mô tả ngắn</label>
+                            <textarea class="form-control" id="addDesc" rows="2" placeholder="Chất liệu cotton 100%..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer bg-light border-top-0">
+                        <button type="button" class="btn btn-secondary fw-bold" data-bs-dismiss="modal">Hủy Bỏ</button>
+                        <button type="submit" class="btn btn-dark fw-bold px-4">Lưu Sản Phẩm</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Product Modal -->
+    <div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title fw-bold text-uppercase">Chỉnh Sửa Sản Phẩm</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="editProductForm">
+                    <div class="modal-body">
+                        <input type="hidden" id="editId">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Tên Sản Phẩm *</label>
+                            <input type="text" class="form-control" id="editName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Giá Bán (VNĐ) *</label>
+                            <input type="number" class="form-control" id="editPrice" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Danh Mục *</label>
+                            <select class="form-select" id="editCategory" required></select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Đường Dẫn Ảnh (Image URL) *</label>
+                            <input type="url" class="form-control" id="editImg" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Mô tả ngắn</label>
+                            <textarea class="form-control" id="editDesc" rows="2"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer bg-light border-top-0">
+                        <button type="button" class="btn btn-secondary fw-bold" data-bs-dismiss="modal">Hủy Bỏ</button>
+                        <button type="submit" class="btn btn-primary fw-bold px-4">Cập Nhật</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content border-0 shadow text-center p-4">
+                <div class="mb-3">
+                    <i class="fa-solid fa-circle-exclamation text-danger" style="font-size: 3rem;"></i>
+                </div>
+                <h5 class="fw-bold mb-3">Xác nhận xóa?</h5>
+                <p class="text-muted small mb-4">Sản phẩm này sẽ bị xóa vĩnh viễn và không thể khôi phục.</p>
+                <div class="d-flex justify-content-center gap-2">
+                    <button type="button" class="btn btn-light fw-bold px-4" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-danger fw-bold px-4" id="btnConfirmDelete">Xóa Ngay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1060">
+        <!-- Toasts will be injected here via JS -->
+    </div>
+
+    <!-- Thư viện JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../api.js"></script>
+    <script src="../mockData.js"></script>
+    <script src="../global.js"></script>
+
+    <script>
+        // AUTH GUARD - Kiểm tra quyền truy cập Admin
+        (function() {
+            if (!isLoggedIn() || localStorage.getItem('userRole') !== 'Admin') {
+                alert('Bạn không có quyền truy cập trang quản trị! Vui lòng đăng nhập với tài khoản Admin.');
+                window.location.href = '../DangNhap/DangNhap.html';
+            }
+        })();
+
+        // UI Interaction Scripts
+        const sidebar = document.getElementById('sidebar');
+        const content = document.getElementById('content');
+        const overlay = document.getElementById('sidebarOverlay');
+        const toggleBtn = document.getElementById('sidebarToggle');
+        const toggleDesktopBtn = document.getElementById('sidebarToggleDesktop');
+
+        // Toggle Sidebar on Mobile
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.add('show');
+            overlay.classList.add('show');
+        });
+
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('show');
+            overlay.classList.remove('show');
+        });
+
+        // Toggle Sidebar on Desktop
+        toggleDesktopBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+            content.classList.toggle('expanded');
+        });
+
+        // Bootstrap Modals
+        let bsAddModal, bsEditModal, bsDeleteModal;
+        let adminChartRev = null;
+        let adminChartOrder = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            bsAddModal = new bootstrap.Modal(document.getElementById('addModal'));
+            bsEditModal = new bootstrap.Modal(document.getElementById('editModal'));
+            bsDeleteModal = new bootstrap.Modal(document.getElementById('confirmDeleteModal'));
+            
+            await loadDashboardStats();
+            
+            // Xử lý chuyển tab để load dữ liệu tương ứng
+            const tabElements = document.querySelectorAll('a[data-bs-toggle="pill"]');
+            tabElements.forEach(tab => {
+                tab.addEventListener('shown.bs.tab', async (e) => {
+                    const targetId = e.target.getAttribute('data-bs-target');
+                    if (targetId === '#v-pills-dashboard') await loadDashboardStats();
+                    if (targetId === '#v-pills-products') await loadProductsData();
+                    if (targetId === '#v-pills-orders') await loadOrdersData();
+                    if (targetId === '#v-pills-customers') await loadCustomersData();
+                });
+            });
+
+            // Gán event cho bộ lọc đơn hàng
+            document.getElementById('orderStatusFilter').addEventListener('change', loadOrdersData);
+        });
+
+        // Hàm gọi API kèm Token
+        async function fetchAdmin(endpoint, options = {}) {
+            const token = localStorage.getItem('jwtToken');
+            const res = await fetch(`http://localhost:5000/api/admin${endpoint}`, {
+                ...options,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`,
+                    ...(options.headers || {})
+                }
+            });
+            return res.json();
+        }
+
+        // ==========================================
+        // 1. DASHBOARD
+        // ==========================================
+        async function loadDashboardStats() {
+            try {
+                const res = await fetchAdmin('/stats');
+                if (res.success && res.data) {
+                    const data = res.data;
+                    
+                    document.getElementById('statTotalProds').innerText = data.products.total_products;
+                    document.querySelectorAll('.stat-card h3')[1].innerText = data.orders.confirmed_orders + data.orders.delivered_orders;
+                    document.querySelectorAll('.stat-card h3')[2].innerText = data.orders.pending_orders;
+                    
+                    const rev = data.revenue.monthly_revenue || 0;
+                    document.querySelectorAll('.stat-card h3')[3].innerText = (rev / 1000000).toFixed(1) + 'M';
+
+                    // Vẽ biểu đồ
+                    updateCharts(data);
+                }
+            } catch (error) {
+                console.error("Lỗi tải stats:", error);
+            }
+        }
+
+        function updateCharts(data) {
+            // Chart Doanh Thu 7 ngày
+            const revLabels = data.weeklyRevenue.map(d => new Date(d.date).toLocaleDateString('vi-VN'));
+            const revData = data.weeklyRevenue.map(d => d.revenue / 1000000); // triệu VNĐ
+
+            if (adminChartRev) adminChartRev.destroy();
+            const ctxRev = document.getElementById('revenueChart').getContext('2d');
+            adminChartRev = new Chart(ctxRev, {
+                type: 'bar',
+                data: {
+                    labels: revLabels.length ? revLabels : ['Chưa có dữ liệu'],
+                    datasets: [{
+                        label: 'Doanh thu (Triệu VNĐ)',
+                        data: revData.length ? revData : [0],
+                        backgroundColor: '#0d6efd',
+                        borderRadius: 5,
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+
+            // Chart Đơn hàng
+            if (adminChartOrder) adminChartOrder.destroy();
+            const ctxOrder = document.getElementById('orderStatusChart').getContext('2d');
+            adminChartOrder = new Chart(ctxOrder, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Thành công', 'Đang xử lý', 'Đã hủy'],
+                    datasets: [{
+                        data: [
+                            data.orders.delivered_orders + data.orders.confirmed_orders, 
+                            data.orders.pending_orders, 
+                            data.orders.cancelled_orders
+                        ],
+                        backgroundColor: ['#198754', '#ffc107', '#dc3545'],
+                        borderWidth: 0,
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false, cutout: '75%',
+                    plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20 } } }
+                }
+            });
+        }
+
+        // ==========================================
+        // 2. QUẢN LÝ SẢN PHẨM
+        // ==========================================
+        async function loadProductsData() {
+            try {
+                // Lấy sản phẩm
+                const res = await ProductAPI.getAll({ limit: 1000 });
+                const table = document.getElementById('adminProductTable');
+                table.innerHTML = ''; 
+
+                if (res.ok && res.data && res.data.success) {
+                    const products = res.data.data;
+                    window.adminProducts = products; // Cache
+                    
+                    if (products.length === 0) {
+                        table.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-muted">Chưa có sản phẩm nào.</td></tr>`;
+                    } else {
+                        products.forEach(p => {
+                            const badgeStr = p.is_available ? 
+                                '<span class="badge bg-success bg-opacity-10 text-success px-2 py-1 border border-success">CÒN HÀNG</span>' : 
+                                '<span class="badge bg-danger bg-opacity-10 text-danger px-2 py-1 border border-danger">NGƯNG BÁN</span>';
+
+                            table.innerHTML += `
+                                <tr>
+                                    <td class="ps-4"><img src="${p.image}" class="prod-img" onerror="this.src='https://via.placeholder.com/50'"></td>
+                                    <td>
+                                        <span class="fw-bold">${p.name}</span><br>
+                                        <small class="text-muted">${p.category_name || ''}</small>
+                                    </td>
+                                    <td class="text-danger fw-bold">${p.price.toLocaleString('vi-VN')}đ</td>
+                                    <td>${badgeStr}</td>
+                                    <td class="pe-4 text-end">
+                                        <button class="btn btn-sm btn-outline-primary me-1" onclick="openEditModal(${p.id})"><i class="fa-solid fa-pen"></i></button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="confirmDelete(${p.id})"><i class="fa-solid fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            `;
+                        });
+                    }
+                }
+
+                // Lấy danh mục
+                const catRes = await fetchAdmin('/categories');
+                if (catRes.success) {
+                    const categories = catRes.data;
+                    const catOptions = '<option value="">-- Chọn danh mục --</option>' + 
+                        categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+                    document.getElementById('addCategory').innerHTML = catOptions;
+                    document.getElementById('editCategory').innerHTML = catOptions;
+                }
+
+            } catch (error) {
+                console.error("Lỗi tải sản phẩm:", error);
+                showToast('Lỗi tải dữ liệu sản phẩm!', 'error');
+            }
+        }
+
+        // Thêm
+        function openAddModal() {
+            document.getElementById('addProductForm').reset();
+            bsAddModal.show();
+        }
+
+        document.getElementById('addProductForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const payload = {
+                name: document.getElementById('addName').value,
+                price: parseFloat(document.getElementById('addPrice').value),
+                category_id: parseInt(document.getElementById('addCategory').value),
+                image: document.getElementById('addImg').value,
+                description: document.getElementById('addDesc').value
+            };
+
+            const token = localStorage.getItem('jwtToken');
+            const res = await fetch('http://localhost:5000/api/products', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+
+            if (data.success) {
+                showToast('Thêm sản phẩm thành công!', 'success');
+                bsAddModal.hide();
+                loadProductsData();
+            } else {
+                showToast(data.message || 'Lỗi thêm sản phẩm', 'error');
+            }
+        });
+
+        // Sửa
+        function openEditModal(id) {
+            const product = window.adminProducts.find(p => p.id === id); 
+            if (product) {
+                document.getElementById('editId').value = product.id;
+                document.getElementById('editName').value = product.name;
+                document.getElementById('editPrice').value = product.price;
+                document.getElementById('editImg').value = product.image;
+                document.getElementById('editDesc').value = product.description || '';
+                document.getElementById('editCategory').value = product.category_id;
+                bsEditModal.show();
+            }
+        }
+
+        document.getElementById('editProductForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const id = parseInt(document.getElementById('editId').value);
+            const payload = {
+                name: document.getElementById('editName').value,
+                price: parseFloat(document.getElementById('editPrice').value),
+                category_id: parseInt(document.getElementById('editCategory').value),
+                image: document.getElementById('editImg').value,
+                description: document.getElementById('editDesc').value
+            };
+
+            const token = localStorage.getItem('jwtToken');
+            const res = await fetch(`http://localhost:5000/api/products/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+
+            if (data.success) {
+                showToast('Cập nhật thành công!', 'success');
+                bsEditModal.hide();
+                loadProductsData(); 
+            } else {
+                showToast(data.message, 'error');
+            }
+        });
+
+        // Xóa
+        let deleteIdTemp = null; 
+        function confirmDelete(id) {
+            deleteIdTemp = id;
+            bsDeleteModal.show();
+        }
+
+        document.getElementById('btnConfirmDelete').addEventListener('click', async function() {
+            if (!deleteIdTemp) return;
+            const token = localStorage.getItem('jwtToken');
+            const res = await fetch(`http://localhost:5000/api/products/${deleteIdTemp}`, {
+                method: 'DELETE',
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const data = await res.json();
+
+            if (data.success) {
+                showToast('Đã xóa (ẩn) sản phẩm!', 'success');
+                bsDeleteModal.hide();
+                loadProductsData(); 
+            } else {
+                showToast(data.message, 'error');
+            }
+        });
+
+        // ==========================================
+        // 3. QUẢN LÝ ĐƠN HÀNG
+        // ==========================================
+        async function loadOrdersData() {
+            const status = document.getElementById('orderStatusFilter').value;
+            const url = status ? `/all/list?status=${status}` : `/all/list`;
+            
+            try {
+                // Gọi fetch trực tiếp thay vì qua OrderAPI.getAll vì admin có endpoint riêng
+                const token = localStorage.getItem('jwtToken');
+                const res = await fetch(`http://localhost:5000/api/orders${url}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const responseData = await res.json();
+                
+                const table = document.getElementById('adminOrderTable');
+                if (responseData.success && responseData.data) {
+                    const orders = responseData.data;
+                    if (orders.length === 0) {
+                        table.innerHTML = `<tr><td colspan="7" class="text-center py-4">Chưa có đơn hàng nào</td></tr>`;
+                        return;
+                    }
+
+                    const statusMap = {
+                        'pending': { text: 'Đang xử lý', class: 'bg-warning text-dark' },
+                        'confirmed': { text: 'Đã xác nhận', class: 'bg-info text-dark' },
+                        'shipping': { text: 'Đang giao', class: 'bg-primary' },
+                        'delivered': { text: 'Đã giao', class: 'bg-success' },
+                        'cancelled': { text: 'Đã hủy', class: 'bg-danger' },
+                    };
+
+                    table.innerHTML = orders.map(o => {
+                        const sInfo = statusMap[o.status] || { text: o.status, class: 'bg-secondary' };
+                        const d = new Date(o.created_at).toLocaleDateString('vi-VN');
+                        return `
+                            <tr>
+                                <td class="ps-4 fw-bold">#${o.id}</td>
+                                <td>
+                                    ${o.customer_name}<br>
+                                    <small class="text-muted">${o.customer_email}</small>
+                                </td>
+                                <td class="text-danger fw-bold">${parseInt(o.total_amount).toLocaleString('vi-VN')}đ</td>
+                                <td>${o.payment_method}</td>
+                                <td>
+                                    <select class="form-select form-select-sm" onchange="updateOrderStatus(${o.id}, this.value)" style="width: 130px;">
+                                        <option value="pending" ${o.status === 'pending' ? 'selected' : ''}>Đang xử lý</option>
+                                        <option value="confirmed" ${o.status === 'confirmed' ? 'selected' : ''}>Đã xác nhận</option>
+                                        <option value="shipping" ${o.status === 'shipping' ? 'selected' : ''}>Đang giao</option>
+                                        <option value="delivered" ${o.status === 'delivered' ? 'selected' : ''}>Đã giao</option>
+                                        <option value="cancelled" ${o.status === 'cancelled' ? 'selected' : ''}>Đã hủy</option>
+                                    </select>
+                                </td>
+                                <td>${d}</td>
+                                <td class="pe-4 text-end">
+                                    <button class="btn btn-sm btn-outline-dark" onclick="viewOrderDetail(${o.id})"><i class="fa-solid fa-eye"></i></button>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+            } catch (err) {
+                console.error('Lỗi load orders', err);
+            }
+        }
+
+        async function updateOrderStatus(id, newStatus) {
+            const token = localStorage.getItem('jwtToken');
+            const res = await fetch(`http://localhost:5000/api/orders/${id}/status`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify({ status: newStatus })
+            });
+            const data = await res.json();
+            if (data.success) {
+                showToast(`Cập nhật trạng thái đơn #${id} thành công!`, 'success');
+                loadDashboardStats(); // Refresh stats
+            } else {
+                showToast(data.message, 'error');
+            }
+        }
+
+        function viewOrderDetail(id) {
+            alert('Chức năng xem chi tiết đơn hàng (Sắp ra mắt)');
+        }
+
+        // ==========================================
+        // 4. QUẢN LÝ KHÁCH HÀNG
+        // ==========================================
+        async function loadCustomersData() {
+            try {
+                const res = await fetchAdmin('/users');
+                const table = document.getElementById('adminCustomerTable');
+                
+                if (res.success && res.data) {
+                    const users = res.data;
+                    if (users.length === 0) {
+                        table.innerHTML = `<tr><td colspan="8" class="text-center py-4">Chưa có khách hàng nào</td></tr>`;
+                        return;
+                    }
+
+                    table.innerHTML = users.map(u => {
+                        const d = new Date(u.created_at).toLocaleDateString('vi-VN');
+                        const statusBadge = u.is_active ? 
+                            '<span class="badge bg-success bg-opacity-10 text-success px-2 py-1">Hoạt động</span>' : 
+                            '<span class="badge bg-danger bg-opacity-10 text-danger px-2 py-1">Bị khóa</span>';
+                        
+                        const actionBtn = u.is_active ? 
+                            `<button class="btn btn-sm btn-outline-danger w-100" onclick="toggleUser(${u.id})"><i class="fa-solid fa-lock"></i> Khóa</button>` :
+                            `<button class="btn btn-sm btn-outline-success w-100" onclick="toggleUser(${u.id})"><i class="fa-solid fa-unlock"></i> Mở</button>`;
+
+                        return `
+                            <tr>
+                                <td class="ps-4 fw-bold">#${u.id}</td>
+                                <td class="fw-bold">${u.name}</td>
+                                <td>${u.email}</td>
+                                <td>${u.phone || 'N/A'}</td>
+                                <td>${u.order_count}</td>
+                                <td class="text-danger fw-bold">${u.total_spent.toLocaleString('vi-VN')}đ</td>
+                                <td>${d}</td>
+                                <td class="pe-4 text-end">
+                                    <div class="d-flex flex-column gap-1 align-items-end">
+                                        ${statusBadge}
+                                        ${actionBtn}
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+            } catch (err) {
+                console.error('Lỗi load users', err);
+            }
+        }
+
+        async function toggleUser(id) {
+            try {
+                const res = await fetchAdmin(`/users/${id}/toggle`, { method: 'PUT' });
+                if (res.success) {
+                    showToast(res.message, 'success');
+                    loadCustomersData();
+                } else {
+                    showToast(res.message, 'error');
+                }
+            } catch (err) {
+                showToast('Lỗi server', 'error');
+            }
+        }
+    </script>
+</body>
+</html>

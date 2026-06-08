@@ -1,0 +1,212 @@
+/* =========================================================
+   --- CSS DÀNH RIÊNG CHO TRANG SẢN PHẨM (JACKETS) --- 
+   ========================================================= */
+
+/* Đẩy toàn bộ khu vực <main> cách xa header và footer ra một chút cho thoáng */
+.product-page-main {
+    margin-top: 20px;
+    margin-bottom: 60px;
+}
+
+/* === CSS CHO BREADCRUMB (Đường dẫn TRANG CHỦ / JACKETS) === */
+.breadcrumb {
+    font-size: 11px; 
+    color: #999; 
+    margin-bottom: 20px; 
+    font-weight: 700; 
+}
+.breadcrumb a {
+    color: #999; 
+    text-decoration: none; /* Bỏ gạch chân mặc định của thẻ link <a> */
+    transition: 0.3s; /* Hiệu ứng chuyển màu sẽ mất 0.3 giây (không bị giật cục) */
+}
+.breadcrumb a:hover { 
+    color: #000; /* Khi đưa chuột vào chữ sẽ đổi thành màu đen */
+}
+.breadcrumb span { 
+    color: #000; /* Thẻ span hiển thị trang hiện tại luôn có màu đen */
+}
+
+/* === CSS CHO THANH BỘ LỌC === */
+.filter-bar {
+    border-top: 1px solid #eaeaea; 
+    border-bottom: 1px solid #eaeaea; 
+    padding: 15px 0; 
+    margin-bottom: 30px; 
+    font-size: 11px; 
+    font-weight: 700; 
+    display: flex; /* Dùng Flexbox để dàn icon phễu và chữ trên cùng 1 hàng ngang */
+    align-items: center; /* Canh giữa 2 thành phần theo chiều dọc */
+    gap: 10px; /* Tạo khoảng trống 10px giữa icon và chữ */
+    cursor: pointer; /* Chuột biến thành hình bàn tay khi trỏ vào báo hiệu có thể click */
+    color: #666; 
+}
+.filter-bar:hover { color: #000; }
+
+/* === BỐ CỤC LƯỚI SẢN PHẨM (Kỹ thuật CSS Grid) === */
+.product-grid {
+    display: grid; /* Kích hoạt chế độ Grid (Lưới) */
+    grid-template-columns: repeat(4, 1fr); /* Chia đều lưới thành 4 cột bằng nhau (1fr = 1 phần tử tỷ lệ) */
+    gap: 20px; /* Khoảng cách giữa các cột và hàng là 20px */
+}
+
+/* Khung bọc riêng từng sản phẩm */
+.product-card {
+    display: flex; 
+    flex-direction: column; 
+    height: 100%; /* Căng đều chiều cao với các thẻ khác trong cùng một hàng */
+}
+
+/* Khung vuông nền xám chứa ảnh */
+.product-image {
+    background-color: #f5f5f5; 
+    position: relative; 
+    width: 100%; /* Đảm bảo khung bung hết chiều ngang của cột */
+    aspect-ratio: 1 / 1; /* Bắt buộc khung ảnh phải là hình vuông 1:1 */
+    overflow: hidden; /* Cực kỳ quan trọng: Cắt bỏ phần ảnh thừa lồi ra ngoài khung */
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    cursor: pointer; 
+    transition: 0.3s; 
+}
+.product-image:hover {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+}
+
+/* Ép ảnh lấp đầy khung vuông */
+.product-image img {
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; /* Phóng to/thu nhỏ ảnh để lấp đầy kín khung vuông mà không bị méo hình */
+    transition: 0.3s ease; 
+}
+
+/* Nhãn Badge góc trái (SIGNATURE, HOT, TREND, NEW ARRIVAL) */
+.badge {
+    position: absolute; 
+    top: 10px; 
+    left: 10px; 
+    padding: 4px 8px; 
+    font-size: 10px; 
+    font-weight: 700; 
+    color: #fff; /* Đổi sang màu trắng để nổi bật và không bị chói mắt */
+    background-color: #333; /* Màu mặc định nếu HTML không có style inline */
+    border-radius: 3px; /* Bo góc cực nhẹ để khối bớt gắt */
+    letter-spacing: 0.5px; /* Giãn chữ ra một chút cho thoáng mắt */
+    z-index: 2;
+}
+
+/* Khu vực thông tin tên, giá, nút mua */
+.product-details {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: flex-start; 
+    padding-top: 15px; 
+    flex-grow: 1; /* Ép phần chữ giãn đều ra để các nút mua hàng luôn nằm ngang hàng với nhau */
+}
+
+/* Khung bên trái (Chứa tên và giá) */
+.product-info-left {
+    display: flex; 
+    flex-direction: column; 
+    gap: 6px; 
+}
+
+.product-title {
+    font-size: 11px; 
+    font-weight: 700; 
+    cursor: pointer; 
+}
+.product-title:hover { color: #8C2F2F; /* Đổi sang màu đỏ mận khi hover */ }
+
+.product-price {
+    font-size: 11px; 
+    font-weight: 400; 
+    color: #333; 
+}
+
+/* Nút thêm vào giỏ hàng (Icon dấu cộng) */
+.add-to-cart-btn {
+    background: none; /* Bỏ nền mặc định của nút */
+    border: none; /* Bỏ viền mặc định của nút */
+    font-size: 14px; 
+    cursor: pointer; 
+    color: #000; 
+    transition: 0.3s; 
+}
+.add-to-cart-btn:hover { 
+    color: #8C2F2F; 
+    transform: scale(1.2); /* Phóng to nút lên 1.2 lần (120%) khi đưa chuột vào */
+}
+
+/* === CÁC NÚT TRÔI NỔI BÊN PHẢI (CART & ZALO) === */
+.floating-actions {
+    position: fixed; /* Ghim cứng vào màn hình, cuộn chuột nút vẫn đứng yên */
+    bottom: 105px; /* Cách mép dưới màn hình 105px để tránh đè Chat AI */
+    right: 35px; /* Cách mép phải màn hình 35px để căn giữa hoàn hảo */
+    display: flex;
+    flex-direction: column; /* Xếp 2 nút nối đuôi nhau theo chiều dọc */
+    gap: 10px; 
+    z-index: 1000; /* Lớp z-index cao giúp nút luôn nổi đè lên trên tất cả các nội dung khác */
+}
+
+/* Khung tròn chung định hình cho cả 2 nút */
+.float-btn {
+    width: 45px; 
+    height: 45px; 
+    border-radius: 50%; /* Bo tròn 50% để tạo thành hình tròn tuyệt đối */
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+    color: #fff; 
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); 
+    position: relative; /* Làm điểm gốc cho con số Giỏ hàng bám vào */
+    transition: 0.3s;
+}
+.float-btn:hover { 
+    transform: translateY(-5px); /* Hiệu ứng hover làm nút nảy lên trên (trục Y) 5px */
+}
+
+.float-cart { background: #000; font-size: 18px; }
+
+/* Số lượng hiện trên góc giỏ hàng */
+.cart-count {
+    position: absolute; 
+    top: -5px; /* Tràn ra ngoài mép trên 5px */
+    right: -5px; /* Tràn ra ngoài mép phải 5px */
+    background: #000; 
+    color: #fff; 
+    border: 2px solid #fff; /* Viền trắng bao quanh tạo ranh giới với nền nút */
+    font-size: 10px; 
+    width: 20px; 
+    height: 20px; 
+    border-radius: 50%; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+}
+
+.float-zalo { background: #0068FF; font-size: 11px; font-weight: 900; }
+
+/* === KỸ THUẬT RESPONSIVE (THÍCH ỨNG THIẾT BỊ) === */
+/* Trình duyệt sẽ tự đọc kích thước màn hình để áp dụng CSS bên dưới */
+
+@media (max-width: 1024px) { 
+    /* Dành cho màn hình nhỏ hơn 1024px (Tablet / iPad) */
+    .product-grid { 
+        grid-template-columns: repeat(2, 1fr); /* Thu gọn lại chỉ còn 2 cột */
+    }
+}
+
+@media (max-width: 600px) { 
+    /* Dành cho màn hình nhỏ hơn 600px (Điện thoại di động) */
+    .product-grid { 
+        grid-template-columns: 1fr; /* Thu gọn tối đa chỉ còn 1 cột dọc duy nhất */
+    }
+}

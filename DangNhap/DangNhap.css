@@ -1,0 +1,420 @@
+/* =========================================================
+   --- CSS DÀNH RIÊNG CHO TRANG ĐĂNG NHẬP --- 
+   ========================================================= */
+
+/* Phần bao chính của trang đăng nhập: tạo nền xám nhạt và căn giữa form */
+.login-main-section {
+    background-color: #f5f5f5; 
+    padding: 80px 20px;
+    display: flex;
+    justify-content: center; /* Căn giữa theo chiều ngang */
+    align-items: center;
+    min-height: 60vh;
+}
+
+/* Container chứa toàn bộ form và nhân vật: màu trắng, bo góc, bóng đổ */
+.login-container {
+    background: #fff;
+    width: 100%;
+    max-width: 900px; /* Tăng độ rộng để chứa cả 2 cột */
+    border-radius: 24px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Cột bên trái: nơi chứa các nhân vật hoạt hình */
+.login-left {
+    width: 50%;
+    background-color: #f8fafc;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #e2e8f0;
+    min-height: 500px;
+}
+
+/* Cột bên phải: chứa form đăng nhập và các nút mạng xã hội */
+.login-right {
+    width: 50%;
+    padding: 40px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Điều chỉnh giao diện trên thiết bị di động (chuyển từ 2 cột thành 1 cột dọc) */
+@media (max-width: 768px) {
+    .login-container {
+        flex-direction: column;
+    }
+    .login-left, .login-right {
+        width: 100%;
+    }
+    .login-left {
+        min-height: 300px;
+    }
+}
+
+/* Tiêu đề của form đăng nhập */
+.login-title { 
+    font-size: 18px; 
+    font-weight: 700; 
+    margin-bottom: 25px; 
+    text-transform: none;
+}
+
+/* Style chung cho các nút đăng nhập bằng mạng xã hội */
+.social-btn {
+    width: 100%; 
+    padding: 12px; 
+    margin-bottom: 12px; 
+    border: none; 
+    border-radius: 4px;
+    font-size: 14px; 
+    font-weight: 700; 
+    cursor: pointer; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    gap: 10px; 
+    transition: 0.3s; 
+    text-transform: none;
+}
+
+/* Nút Google: nền xám nhạt */
+.google-btn { background: #EBEBEB; color: #333; }
+.google-btn:hover { background: #D6D6D6; }
+
+/* Nút Apple: nền đen */
+.apple-btn { background: #111; color: #fff; }
+.apple-btn:hover { background: #333; }
+
+/* Đường kẻ chia cách giữa nút mạng xã hội và form nhập liệu */
+.divider { 
+    display: flex; 
+    align-items: center; 
+    margin: 20px 0; 
+    color: #999; 
+    font-size: 12px; 
+    text-transform: none; 
+}
+.divider::before, .divider::after { 
+    content: ''; 
+    flex: 1; 
+    border-bottom: 1px solid #EBEBEB; 
+}
+.divider span { padding: 0 15px; }
+
+/* Style cho các ô input (email, mật khẩu) */
+.login-form input { 
+    width: 100%; 
+    padding: 12px 15px; 
+    border: 1px solid #D6D6D6; 
+    border-radius: 4px; 
+    font-size: 14px; 
+    margin-bottom: 15px; 
+    outline: none; 
+    text-transform: none; 
+}
+.login-form input:focus { border-color: #111; }
+
+/* Nút gửi form chính */
+.submit-btn { 
+    width: 100%; 
+    padding: 12px; 
+    background: #777; 
+    color: #fff; 
+    border: none; 
+    border-radius: 4px; 
+    font-size: 14px; 
+    font-weight: 700; 
+    cursor: pointer; 
+    transition: 0.3s; 
+    text-transform: none; 
+}
+.submit-btn:hover { background: #555; }
+
+/* Link quay lại trang chủ */
+.back-link { 
+    display: inline-block; 
+    margin-top: 20px; 
+    font-size: 13px; 
+    color: #999; 
+    text-decoration: underline; 
+    text-transform: none; 
+}
+.back-link:hover { color: #111; }
+
+/* Footer của Form (Chữ Powered by...) */
+.login-footer { 
+    margin-top: 30px; 
+    padding-top: 20px; 
+    border-top: 1px solid #f0f0f0; 
+    font-size: 12px; 
+    color: #999; 
+    text-transform: none; 
+}
+
+/* Hiển thị thông báo lỗi */
+#error {
+  color: red;
+  font-size: 12px;
+}
+
+/* Nút Đăng nhập có hiệu ứng né tránh và phát sáng */
+#DangNhap{
+  margin-top: 20px;
+  width: 150px;
+  padding: 10px;
+  border: none;
+  background: #00aaff ;
+  color: white ;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+  position: relative;
+}
+
+#DangNhap:hover {
+  box-shadow: 0 0 10px #00aaff;
+}
+
+/* Khu vực sân khấu cho các nhân vật hoạt hình */
+.character-stage {
+  perspective: 1200px;
+  height: 320px;
+  width: 100%;
+  max-width: 350px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 40px;
+}
+
+/* Style chung cho từng nhân vật */
+.character {
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-style: preserve-3d;
+  position: absolute;
+  transform-origin: bottom center;
+}
+
+/* Khuôn mặt nhân vật (nhìn về phía trước) */
+.face {
+  backface-visibility: hidden;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 25px;
+  transition: transform 0.15s ease-out;
+  transform: translate(var(--face-x, 0px), var(--face-y, 0px));
+}
+
+/* Mặt lưng nhân vật (dùng khi quay đi lúc nhập mật khẩu) */
+.back {
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  position: absolute;
+  inset: 0;
+  border-top: 8px solid rgba(255,255,255,0.1);
+  box-shadow: inset 0 -10px 20px rgba(0,0,0,0.2);
+}
+
+.eye-socket {
+  width: 14px;
+  height: 14px;
+  background: #ffffff;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  margin: 0 4px;
+  box-shadow: inset 0 3px 5px rgba(0,0,0,0.2);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Con ngươi màu đen, di chuyển theo chuột */
+.pupil {
+  width: 7px;
+  height: 7px;
+  background: #0f172a;
+  border-radius: 50%;
+  position: absolute;
+  left: 3.5px;
+  top: 3.5px;
+  transition: transform 0.1s ease-out;
+}
+
+/* Miệng nhân vật */
+.mouth {
+  width: 22px;
+  height: 10px;
+  background: rgba(0, 0, 0, 0.25);
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  margin-top: 12px;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Định nghĩa các hiệu ứng xuất hiện ban đầu của nhân vật */
+@keyframes appearPurple {
+  0% { transform: translate(-50%, 100px) scale(0.8); opacity: 0; }
+  100% { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+@keyframes appearOrange {
+  0% { transform: translate(-150%, 80px) scale(0.8) rotate(-15deg); opacity: 0; }
+  100% { transform: translateX(-110%) scale(1) rotate(0deg); opacity: 1; }
+}
+@keyframes appearYellow {
+  0% { transform: translate(100%, 100px) scale(0.8) rotate(15deg); opacity: 0; }
+  100% { transform: translateX(65%) scale(1) rotate(0deg); opacity: 1; }
+}
+@keyframes appearBlack {
+  0% { transform: translate(50%, 80px) scale(0.8) rotate(10deg); opacity: 0; }
+  100% { transform: translateX(25%) scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* Đặc điểm riêng của từng nhân vật (màu sắc, kích thước, vị trí) */
+#char-purple { 
+  width: 100px; height: 190px; left: 50%; transform: translateX(-50%); z-index: 20; 
+  background-color: #8b5cf6; border-radius: 35px; 
+  box-shadow: inset -8px -8px 16px rgba(0,0,0,0.15), inset 8px 8px 16px rgba(255,255,255,0.2), 0 20px 30px -10px rgba(139, 92, 246, 0.5);
+  animation: appearPurple 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: 0.1s;
+}
+#char-purple .back { background-color: #8b5cf6; border-radius: 35px; }
+
+#char-orange { 
+  width: 120px; height: 60px; left: 50%; transform: translateX(-110%); z-index: 40; 
+  background-color: #f97316; border-radius: 60px 60px 0 0; bottom: 0; 
+  box-shadow: inset -8px -8px 16px rgba(0,0,0,0.15), inset 8px 8px 16px rgba(255,255,255,0.2), 0 20px 30px -10px rgba(249, 115, 22, 0.5);
+  animation: appearOrange 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: 0.2s;
+}
+
+#char-yellow { 
+  width: 75px; height: 140px; left: 50%; transform: translateX(65%); z-index: 10; 
+  background-color: #eab308; border-radius: 30px; 
+  box-shadow: inset -6px -6px 12px rgba(0,0,0,0.15), inset 6px 6px 12px rgba(255,255,255,0.3), 0 20px 30px -10px rgba(234, 179, 8, 0.5);
+  animation: appearYellow 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: 0.3s;
+}
+
+#char-black { 
+  width: 55px; height: 100px; left: 50%; transform: translateX(25%); z-index: 30; 
+  background-color: #1e293b; border-radius: 22px; 
+  box-shadow: inset -4px -4px 10px rgba(0,0,0,0.4), inset 4px 4px 10px rgba(255,255,255,0.15), 0 20px 30px -10px rgba(30, 41, 59, 0.6);
+  animation: appearBlack 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: 0.4s;
+}
+
+/* Khi nhân vật quay lưng đi (lúc nhập mật khẩu) */
+.turned-back { transform: translateX(-50%) rotateY(180deg) !important; }
+
+/* Các trạng thái nhân vật nhìn về phía ô nhập Email */
+#char-purple.look-email-purple { transform: translateX(-50%) rotateX(15deg) rotateY(35deg) rotateZ(15deg) scaleY(0.95); }
+#char-orange.look-email-orange { transform: translateX(-110%) rotateX(10deg) rotateY(40deg) rotateZ(20deg); }
+#char-yellow.look-email-yellow { transform: translateX(65%) rotateX(15deg) rotateY(30deg) rotateZ(-10deg); }
+#char-black.look-email-black { transform: translateX(25%) rotateX(10deg) rotateY(35deg) rotateZ(15deg); }
+
+/* Khi nhân vật nhắm mắt */
+.eyes-closed .eye-socket {
+  height: 3px;
+  margin-top: 6px;
+  background: rgba(0,0,0,0.4);
+  box-shadow: none;
+}
+.eyes-closed .pupil { opacity: 0; }
+
+/* Miệng tròn khi đang gõ chữ */
+.mouth-round {
+  width: 14px !important;
+  height: 14px !important;
+  border-radius: 50% !important;
+}
+
+/* Hiệu ứng gật đầu */
+@keyframes face-nod {
+  0%, 100% { transform: translate(var(--face-x, 0px), var(--face-y, 0px)); }
+  50% { transform: translate(var(--face-x, 0px), calc(var(--face-y, 0px) + 12px)); }
+}
+.face-nod {
+  animation: face-nod 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Hiệu ứng rung lắc khi đăng nhập sai */
+.shake {
+  animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translate(var(--face-x, 0px), var(--face-y, 0px)); }
+  10%, 90% { transform: translate(calc(var(--face-x, 0px) - 4px), var(--face-y, 0px)); }
+  20%, 80% { transform: translate(calc(var(--face-x, 0px) + 4px), var(--face-y, 0px)); }
+  30%, 50%, 70% { transform: translate(calc(var(--face-x, 0px) - 8px), var(--face-y, 0px)); }
+  40%, 60% { transform: translate(calc(var(--face-x, 0px) + 8px), var(--face-y, 0px)); }
+}
+
+/* =========================================================
+   --- SAKURA CURSOR & MAGNETIC BUTTON EFFECTS --- 
+   ========================================================= */
+body,
+a,
+button,
+.submit-btn,
+.social-btn {
+}
+
+#sakura-cursor-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.sakura-star {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ffb7c5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 10000;
+    filter: drop-shadow(0 0 5px #ffb7c5);
+}
+
+.sakura-petal {
+    position: absolute;
+    background-color: #ffb7c5;
+    border-radius: 50% 0 50% 50%;
+    opacity: 0.8;
+    pointer-events: none;
+    animation: petal-fall 1.5s ease-out forwards;
+    box-shadow: 0 0 3px rgba(255, 183, 197, 0.5);
+}
+
+@keyframes petal-fall {
+    0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(var(--dx), var(--dy)) scale(0.5) rotate(var(--rotation));
+        opacity: 0;
+    }
+}
+
+/* Hiệu ứng nam châm cho các nút trong form */
+.submit-btn,
+.social-btn {
+    will-change: transform;
+    display: inline-block;
+}

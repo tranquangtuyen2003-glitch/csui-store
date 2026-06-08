@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHÍNH SÁCH BẢO HÀNH - C SỦI OFFICIAL</title>
+    
+    <!-- Icon & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- CSS liên kết -->
+    <link rel="stylesheet" href="../Head_Footer.css">
+    <link rel="stylesheet" href="../TrangChu.css">
+    <link rel="stylesheet" href="ChinhSachBaoHanh.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="badhabits-header premium-header">
+        <div class="header-container container">
+            <a href="../TrangChu.html" class="logo-box">
+                <span class="logo-main">C SỦI</span>
+                <span class="logo-sub">OFFICIAL STORE</span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="../SanPham.html">ALL PRODUCTS</a>
+                <div class="dropdown">
+                    <a href="#">CATALOG <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-menu" id="catalogMenu"></div>
+                </div>
+            </nav>
+
+            <div class="user-actions">
+                <button id="themeToggleBtn" class="action-icon" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i></button>
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="TÌM KIẾM...">
+                    <button class="action-icon search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+                <a href="../DangNhap/DangNhap.html" id="authButton" class="action-icon"><i class="fa-regular fa-user"></i></a>
+                <a href="../GioHang/GioHang.html" class="cart-icon-wrapper action-icon">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count-badge cart-count" id="globalCartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="policy-hero" data-aos="fade-in">
+        <div class="container">
+            <h1>CHÍNH SÁCH BẢO HÀNH</h1>
+            <p>Tại C Sủi Official, chúng tôi tự tin mang đến những sản phẩm streetwear với chất lượng hoàn thiện đỉnh chóp cùng chính sách bảo hành trọn vẹn vòng đời sản phẩm.</p>
+        </div>
+    </section>
+
+    <!-- Content Sections -->
+    <main class="container policy-content" data-aos="fade-up">
+        
+        <!-- Section 1 -->
+        <section class="policy-section">
+            <h2 class="section-title"><i class="fa-solid fa-shield-halved"></i> Phạm vi & Điều kiện bảo hành</h2>
+            <div class="policy-grid">
+                <div class="policy-card">
+                    <h3><i class="fa-solid fa-circle-check" style="color: #2ed573;"></i> Lỗi được bảo hành miễn phí</h3>
+                    <p>
+                        - Đường chỉ may bị đứt, bung chỉ do quá trình hoàn thiện sản phẩm.<br>
+                        - Các lỗi về khuy nút đính kèm, dây rút, khóa kéo kim loại bị hỏng hoặc kẹt.<br>
+                        - Lỗi hình in bị bong tróc, nứt nẻ nghiêm trọng ngay trong lần giặt đầu tiên (tuân thủ đúng hướng dẫn giặt ủi).
+                    </p>
+                </div>
+                <div class="policy-card" style="border-left-color: #ff4757;">
+                    <h3><i class="fa-solid fa-circle-xmark" style="color: #ff4757;"></i> Trường hợp không áp dụng</h3>
+                    <p>
+                        - Sản phẩm bị rách, xước do tác động vật lý bên ngoài (vết cào, cọ xát vào vật sắc nhọn).<br>
+                        - Hình in bị biến dạng, hư hỏng do giặt sấy ở nhiệt độ cao hoặc đổ trực tiếp chất tẩy mạnh.<br>
+                        - Sản phẩm đã được chỉnh sửa phom dáng ở các tiệm may ngoài.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2 -->
+        <section class="policy-section">
+            <h2 class="section-title"><i class="fa-solid fa-calendar-days"></i> Thời hạn bảo hành cực chất</h2>
+            <div class="policy-grid">
+                <div class="policy-card">
+                    <h3>BẢO HÀNH TRỌN ĐỜI</h3>
+                    <p>
+                        C Sủi cam kết bảo hành <b>TRỌN ĐỜI</b> cho tất cả các chi tiết liên quan đến đường may và nút bấm khuy áo. Sếp mặc chán thì thôi, bung chỉ cứ mang qua shop may lại hoàn toàn miễn phí nhen!
+                    </p>
+                </div>
+                <div class="policy-card">
+                    <h3>HÌNH IN & KHÓA KÉO</h3>
+                    <p>
+                        Bảo hành lên tới <b>6 tháng</b> đối với khóa kéo zipper 2 chiều và công nghệ hình in nổi. Hỗ trợ sửa chữa đổi mới cực tốc nếu lỗi phát sinh từ nhà sản xuất.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3 -->
+        <section class="policy-section">
+            <h2 class="section-title"><i class="fa-solid fa-screwdriver-wrench"></i> Quy trình gửi bảo hành 3 bước</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4 class="timeline-title">Bước 1: Liên hệ trợ lý AI hoặc Fanpage</h4>
+                    <p class="timeline-desc">Liên hệ trực tiếp qua hộp chat AI (ở góc phải màn hình) hoặc Inbox fanpage gửi kèm hình ảnh chụp chi tiết lỗi để được xác nhận trong vòng 5 phút.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4 class="timeline-title">Bước 2: Gửi sản phẩm bảo hành</h4>
+                    <p class="timeline-desc">Gửi bưu điện hoặc ship trực tiếp sản phẩm đến chi nhánh gần nhất. Chi phí gửi đi sẽ được shop hỗ trợ 100% nếu đúng lỗi sản xuất.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4 class="timeline-title">Bước 3: Nhận lại sản phẩm hoàn hảo</h4>
+                    <p class="timeline-desc">Sau 3 - 5 ngày làm việc, sản phẩm đã bảo hành tinh xảo sẽ được ship ngược lại tận tay sếp hoàn toàn miễn phí.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3 class="footer-brand">C SỦI OFFICIAL</h3>
+                <p>Thương hiệu thời trang định hình phong cách cá nhân.</p>
+            </div>
+        </div>
+        <div class="footer-bottom container text-center">
+            <p>COPYRIGHT © 2026 TEAM C SỦI - LHU. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../mockData.js"></script>
+    <script src="../global.js"></script>
+    <script>
+        AOS.init({ once: true });
+    </script>
+</body>
+</html>

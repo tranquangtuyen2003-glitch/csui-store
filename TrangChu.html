@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRANG CHỦ - TEAM C SỦI OFFICIAL</title>
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+    <!-- Swiper CSS (Slider chuyên nghiệp) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- AOS CSS (Hiệu ứng cuộn trang) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./Head_Footer.css">
+    <link rel="stylesheet" href="./TrangChu.css">
+</head>
+
+<body class="content">
+
+
+    <!-- TÍNH NĂNG MỚI: Marquee chạy chữ -->
+    <div class="announcement-bar">
+        <div class="marquee-content">
+            <span>🚀 MIỄN PHÍ VẬN CHUYỂN CHO ĐƠN HÀNG TRÊN 1.000.000Đ</span>
+            <span>🔥 BST SUMMER 2024 ĐÃ CHÍNH THỨC RA MẮT</span>
+            <span>💎 THÀNH VIÊN VIP GIẢM THÊM 10% TẤT CẢ ĐƠN HÀNG</span>
+            <span>🚀 MIỄN PHÍ VẬN CHUYỂN CHO ĐƠN HÀNG TRÊN 1.000.000Đ</span>
+            <span>🔥 BST SUMMER 2024 ĐÃ CHÍNH THỨC RA MẮT</span>
+            <span>💎 THÀNH VIÊN VIP GIẢM THÊM 10% TẤT CẢ ĐƠN HÀNG</span>
+        </div>
+    </div>
+
+    <!-- TÍNH NĂNG MỚI: Kính mờ (Glassmorphism) -->
+    <header class="badhabits-header premium-header">
+        <div class="header-container container">
+            <a href="./TrangChu.html" class="logo-box">
+                <span class="logo-main">C SỦI</span>
+                <span class="logo-sub">OFFICIAL STORE</span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="./MOST_POPULAR/MOST_POPULAR.html">MOST POPULAR</a>
+                <a href="./NEW_ARRIVALS/NEW_ARRIVALS.html">NEW ARRIVALS</a>
+
+                <div class="dropdown">
+                    <a href="#">CATALOG <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-menu" id="catalogMenu">
+                        <a href="./T-shirt/T-shirt.html">T-SHIRTS</a>
+                        <a href="./Hoodie/Hoodie.html">HOODIES</a>
+                        <a href="./Jackets/Jackets.html">JACKETS</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <a href="#">COLLECTION <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-menu" id="collectionMenu">
+                        <a href="./Summer2024/Summer2024.html">SUMMER 2024</a>
+                        <a href="./Winter2023/Winter2023.html">WINTER 2023</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="#">INFORMATION <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="./CAREER/CAREER.html">CAREER</a>
+                        <a href="./STORE/STORE.html">STORE</a>
+                        <a href="./About_US/About_Us.html">About Us</a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="user-actions">
+                <button id="themeToggleBtn" class="action-icon" onclick="toggleTheme()" title="Đổi giao diện">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="TÌM KIẾM SẢN PHẨM...">
+                    <button class="action-icon search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+
+                <a href="./DangNhap/DangNhap.html" id="authButton" class="action-icon" title="Tài khoản"><i
+                        class="fa-regular fa-user"></i></a>
+                <a href="./LichSuDonHang.html" id="historyButton" class="action-icon d-none d-lg-block"
+                    title="Lịch sử đơn hàng"><i class="fa-solid fa-clipboard-list"></i></a>
+
+                <!-- Icon Giỏ Hàng Mới -->
+                <a href="./GioHang/GioHang.html" class="cart-icon-wrapper action-icon">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count-badge cart-count" id="globalCartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- TÍNH NĂNG MỚI: Swiper Slider Chuyên Nghiệp -->
+    <div class="swiper hero-slider">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide">
+                <div class="slide-overlay"></div>
+                <img src="./img/Banner1.png" alt="Banner 1"
+                    onerror="this.src='https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'">
+                <div class="slide-content">
+                    <h1 class="slide-title" data-aos="fade-up" data-aos-duration="1000">SUMMER COLLECTION</h1>
+                    <p class="slide-desc" data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">Phong cách
+                        tối giản, phá vỡ mọi giới hạn</p>
+                    <a href="./Summer2024/Summer2024.html" class="slide-btn magnetic-btn" data-aos="fade-up"
+                        data-aos-delay="400" data-aos-duration="1000">KHÁM PHÁ NGAY</a>
+                </div>
+            </div>
+            <div class="swiper-slide">
+                <div class="slide-overlay"></div>
+                <img src="./img/Banner2.png" alt="Banner 2"
+                    onerror="this.src='https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'">
+                <div class="slide-content">
+                    <h1 class="slide-title">NEW ARRIVALS</h1>
+                    <p class="slide-desc">Những items không thể thiếu trong tủ đồ của bạn</p>
+                    <a href="./NEW_ARRIVALS/NEW_ARRIVALS.html" class="slide-btn magnetic-btn">MUA SẮM NGAY</a>
+                </div>
+            </div>
+        </div>
+        <!-- Thêm điều hướng -->
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+
+    <!-- THIẾT KẾ MỚI: Collection Promo (Ảnh đè chữ) -->
+    <section class="container collection-promo" data-aos="fade-up">
+        <div class="promo-grid">
+            <a href="./Summer2024/Summer2024.html" class="promo-item premium-promo">
+                <img src="./img/mtp.jpg" alt="Team Bất Tử"
+                    onerror="this.src='https://images.unsplash.com/photo-1542272604-787c3835535d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                <div class="promo-overlay"></div>
+                <div class="promo-content">
+                    <span class="promo-subtitle">DENIM NGUYÊN BẢN</span>
+                    <h2 class="promo-title">TEAM "BẤT TỬ"</h2>
+                    <span class="promo-link">XEM CHI TIẾT <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </a>
+
+            <a href="./Hoodie/Hoodie.html" class="promo-item premium-promo">
+                <img src="./img/hoodie.jpg" alt="Team Lười Chọn"
+                    onerror="this.src='https://images.unsplash.com/photo-1556821840-3a63f95609a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                <div class="promo-overlay"></div>
+                <div class="promo-content">
+                    <span class="promo-subtitle">ESSENTIAL ITEMS</span>
+                    <h2 class="promo-title">TEAM "LƯỜI CHỌN"</h2>
+                    <span class="promo-link">XEM CHI TIẾT <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </a>
+
+            <a href="./Winter2023/Winter2023.html" class="promo-item premium-promo">
+                <img src="./img/winter 2.jpg" alt="Team Vận Động"
+                    onerror="this.src='https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                <div class="promo-overlay"></div>
+                <div class="promo-content">
+                    <span class="promo-subtitle">SIÊU NHẸ THOÁNG MÁT</span>
+                    <h2 class="promo-title">TEAM VẬN ĐỘNG</h2>
+                    <span class="promo-link">XEM CHI TIẾT <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- THIẾT KẾ MỚI: Danh sách sản phẩm (Premium Product Card) -->
+    <main class="container product-page-main">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">SẢN PHẨM MỚI NHẤT</h2>
+            <a href="./NEW_ARRIVALS/NEW_ARRIVALS.html" class="view-all-link">XEM TẤT CẢ <i
+                    class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="product-grid" id="dynamicProductGrid">
+            <!-- Đổ dữ liệu từ JS -->
+        </div>
+
+        <div class="shop-pagination" data-aos="fade-up">
+            <a href="#" class="prev-page"><i class="fa-solid fa-chevron-left"></i></a>
+            <a href="#" class="active">1</a>
+            <a href="#">2</a>
+            <a href="#">3</a>
+            <a href="#" class="next-page"><i class="fa-solid fa-chevron-right"></i></a>
+        </div>
+    </main>
+
+    <!-- Nút Floating (Tối giản lại cho chuyên nghiệp) -->
+    <div class="floating-actions">
+        <a href="#" class="float-btn float-up magnetic-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+            title="Lên đầu trang">
+            <i class="fa-solid fa-arrow-up"></i>
+        </a>
+    </div>
+
+    <!-- TÍNH NĂNG MỚI: Section Newsletter to bản, chuyên nghiệp -->
+    <section class="newsletter-section" data-aos="fade-up">
+        <div class="container">
+            <div class="newsletter-wrapper">
+                <div class="newsletter-text">
+                    <h2>ĐĂNG KÝ NHẬN TIN MỚI NHẤT</h2>
+                    <p>Nhận ngay mã giảm giá 10% cho đơn hàng đầu tiên khi tham gia cộng đồng C Sủi.</p>
+                </div>
+                <form class="premium-newsletter-form">
+                    <input type="email" placeholder="Nhập địa chỉ email của bạn..." required>
+                    <button type="submit" class="magnetic-btn">ĐĂNG KÝ <i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer hiện tại -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3 class="footer-brand">C SỦI OFFICIAL</h3>
+                <p>Thương hiệu thời trang định hình phong cách cá nhân. Nơi mọi giới hạn bị phá vỡ.</p>
+                <div class="social-links mt-3">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>VỀ CHÚNG TÔI</h3>
+                <a href="#">Câu chuyện thương hiệu</a>
+                <a href="#">Hệ thống cửa hàng</a>
+                <a href="#">Tuyển dụng</a>
+                <a href="#">Liên hệ</a>
+            </div>
+            <div class="footer-col">
+                <h3>HỖ TRỢ KHÁCH HÀNG</h3>
+                <a href="#">Chính sách đổi trả</a>
+                <a href="#">Chính sách bảo hành</a>
+                <a href="#">Chính sách bảo mật</a>
+                <a href="#">Câu hỏi thường gặp (FAQ)</a>
+            </div>
+            <div class="footer-col">
+                <h3>THÔNG TIN LIÊN HỆ</h3>
+                <p><i class="fa-solid fa-location-dot me-2"></i> Đại học Lạc Hồng (LHU), Biên Hòa, Đồng Nai.</p>
+                <p><i class="fa-solid fa-envelope me-2"></i> contact@csui.vn</p>
+                <p><i class="fa-solid fa-phone me-2"></i> 1900 1234</p>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>COPYRIGHT © 2026 TEAM C SỦI - LHU. ALL RIGHTS RESERVED.</p>
+            <div class="payment-methods">
+                <i class="fa-brands fa-cc-visa"></i>
+                <i class="fa-brands fa-cc-mastercard"></i>
+                <i class="fa-brands fa-cc-paypal"></i>
+                <i class="fa-brands fa-cc-apple-pay"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Thư viện ngoài -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Script cục bộ -->
+    <script src="./api.js"></script>
+    <script src="./mockData.js"></script>
+    <script src="./global.js"></script>
+
+    <script>
+        // Khởi tạo AOS (Animate On Scroll)
+        AOS.init({
+            once: true,
+            offset: 50,
+            duration: 800,
+            easing: 'ease-out-cubic',
+        });
+
+        // Khởi tạo Swiper Banner
+        const heroSwiper = new Swiper('.hero-slider', {
+            loop: true,
+            effect: 'fade', // Hiệu ứng mờ dần cao cấp
+            fadeEffect: {
+                crossFade: true
+            },
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+        });
+
+
+
+        // Header mờ ảo khi cuộn
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.badhabits-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Render sản phẩm mới nhất - Ưu tiên API, fallback MockData
+        let currentPage = 1;
+        const pageSize = 5;
+        let cachedProducts = null; // Cache sản phẩm từ API
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadAndRenderProducts();
+        });
+
+        async function loadAndRenderProducts() {
+            // Thử lấy từ API trước
+            try {
+                const result = await ProductAPI.getAll({ page: 1, limit: 50, sort: 'newest' });
+                if (result.ok && result.data && result.data.success) {
+                    cachedProducts = mapApiProducts(result.data.data);
+                    // Cập nhật window.MOCK_PRODUCTS để các component khác (QuickView, ...) dùng được
+                    window.MOCK_PRODUCTS = cachedProducts;
+                    console.log(`✅ Đã tải ${cachedProducts.length} sản phẩm từ API`);
+                }
+            } catch (err) {
+                console.warn('⚠️ API không khả dụng, dùng mockData fallback');
+            }
+
+            renderPagedProducts();
+        }
+
+        function renderPagedProducts() {
+            const rawDb = cachedProducts || window.mappedProducts || window.MOCK_PRODUCTS;
+            if (!rawDb) return;
+
+            const db = rawDb.slice(0, 15);
+
+            const grid = document.getElementById('dynamicProductGrid');
+            const startIndex = (currentPage - 1) * pageSize;
+            const endIndex = startIndex + pageSize;
+            const pagedProducts = db.slice(startIndex, endIndex);
+
+            grid.innerHTML = pagedProducts.map((p, index) => {
+                const delay = (index % pageSize) * 100;
+
+                let badgeHtml = '';
+                if (p.badges && p.badges.length > 0) {
+                    const badgeClass = p.badges[0] === 'SALE' ? 'badge-sale' : (p.badges[0] === 'HOT' ? 'badge-hot' : 'badge-new');
+                    badgeHtml = `<span class="badge ${badgeClass}">${p.badges[0]}</span>`;
+                }
+
+                let oldPriceHtml = p.oldPrice ? `<p class="product-price-old">${p.oldPrice.toLocaleString('vi-VN')}đ</p>` : '';
+
+                const wishlist = JSON.parse(localStorage.getItem('csui_wishlist')) || [];
+                const isLoved = wishlist.includes(p.id);
+                const heartClass = isLoved ? 'fa-solid' : 'fa-regular';
+                const heartColor = isLoved ? 'style="color: #ff4757;"' : '';
+
+                return `
+                    <div class="product-card premium-card" data-aos="fade-up" data-aos-delay="${delay}">
+                        <div class="product-image">
+                            ${badgeHtml}
+                            <button class="wishlist-btn" onclick="toggleWishlist(${p.id}, this)"><i class="${heartClass} fa-heart" ${heartColor}></i></button>
+                            
+                            <a href="./ChiTiet/ChiTiet.html?id=${p.id}">
+                                <img src="${p.image}" class="main-img" onerror="this.src='https://via.placeholder.com/300x400'">
+                                ${p.hoverImage ? `<img src="${p.hoverImage}" class="hover-img" onerror="this.style.display='none'">` : ''}
+                            </a>
+                            
+                            <div class="card-overlay-actions">
+                                <button class="action-btn quick-view-btn" onclick="openQuickViewModal(${p.id})"><i class="fa-regular fa-eye"></i></button>
+                                <button class="action-btn add-cart-btn" onclick="addDirectlyToCart(${p.id})"><i class="fa-solid fa-cart-plus"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <a href="./ChiTiet/ChiTiet.html?id=${p.id}" class="product-title">${p.name}</a>
+                            <div class="price-box">
+                                <p class="product-price">${p.price.toLocaleString('vi-VN')}đ</p>
+                                ${oldPriceHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Phân trang
+            const paginationContainer = document.querySelector('.shop-pagination');
+            if (paginationContainer) {
+                const totalPages = Math.ceil(db.length / pageSize);
+                let pagHtml = `<a href="#" class="prev-page ${currentPage === 1 ? 'disabled' : ''}"><i class="fa-solid fa-chevron-left"></i></a>`;
+                for (let i = 1; i <= totalPages; i++) {
+                    pagHtml += `<a href="#" class="${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</a>`;
+                }
+                pagHtml += `<a href="#" class="next-page ${currentPage === totalPages ? 'disabled' : ''}"><i class="fa-solid fa-chevron-right"></i></a>`;
+                paginationContainer.innerHTML = pagHtml;
+
+                paginationContainer.querySelectorAll('a').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        if (btn.classList.contains('disabled')) return;
+
+                        if (btn.classList.contains('prev-page')) {
+                            currentPage--;
+                        } else if (btn.classList.contains('next-page')) {
+                            currentPage++;
+                        } else {
+                            currentPage = parseInt(btn.getAttribute('data-page'));
+                        }
+                        renderPagedProducts();
+                        document.querySelector('.product-page-main').scrollIntoView({ behavior: 'smooth' });
+                    });
+                });
+            }
+        }
+
+        // Thêm nhanh vào giỏ - đồng bộ với server nếu đã đăng nhập
+        async function addDirectlyToCart(id) {
+            const db = cachedProducts || window.MOCK_PRODUCTS || [];
+            const product = db.find(p => p.id === id);
+            if (!product) return;
+
+            const size = product.sizes ? product.sizes[0] : 'Freesize';
+
+            // Luôn cập nhật localStorage (để UI cập nhật ngay)
+            let cart = JSON.parse(localStorage.getItem('csui_cart')) || [];
+            const existingItemIndex = cart.findIndex(item => item.id === id && item.size === size);
+
+            if (existingItemIndex > -1) {
+                cart[existingItemIndex].quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    size: size,
+                    quantity: 1
+                });
+            }
+
+            localStorage.setItem('csui_cart', JSON.stringify(cart));
+            updateCartUI();
+            showToast(`Đã thêm ${product.name} vào giỏ!`, 'success');
+
+            // Đồng bộ lên server nếu đã đăng nhập
+            if (isLoggedIn()) {
+                await CartAPI.add(product.id, size, 1);
+            }
+        }
+    </script>
+</body>
+
+</html>

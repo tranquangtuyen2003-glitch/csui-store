@@ -1,0 +1,570 @@
+/* ==========================================================
+   FASHION AI CONSULTANT (C SỦI FASHIONIST AI) - STYLESHEET
+   ========================================================== */
+
+/* 1. NÚT BONG BÓNG CHAT LƠ LỬNG (FLOATING CHAT BUBBLE) */
+.ai-chat-bubble {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff9900, #ff4757);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(255, 153, 0, 0.4);
+    z-index: 9998;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: bubble-float 3s ease-in-out infinite;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.ai-chat-bubble:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 10px 30px rgba(255, 71, 87, 0.6);
+}
+
+.ai-chat-bubble::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 50%;
+    border: 2px solid #ff9900;
+    opacity: 0;
+    animation: bubble-ripple 2s linear infinite;
+}
+
+@keyframes bubble-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes bubble-ripple {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.3); opacity: 0; }
+}
+
+/* Badge thông báo màu đỏ nhỏ */
+.ai-notification-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background: #ff3838;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 900;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    animation: pulse-red 1.5s infinite;
+}
+
+@keyframes pulse-red {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 56, 56, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(255, 56, 56, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 56, 56, 0); }
+}
+
+/* 2. KHUNG HỘI THOẠI CHAT (CHAT PORTAL BOX) */
+.ai-chat-portal {
+    position: fixed;
+    bottom: 105px;
+    right: 30px;
+    width: 380px;
+    height: 580px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9999;
+    transform: translateY(30px) scale(0.9);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+.ai-chat-portal.active {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Dark theme support */
+body.dark-theme .ai-chat-portal {
+    background: rgba(18, 18, 18, 0.92);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5);
+}
+
+/* 3. TIÊU ĐỀ CHAT (CHAT HEADER) */
+.ai-chat-header {
+    background: linear-gradient(135deg, #111, #222);
+    color: #fff;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #ff9900;
+}
+
+body.dark-theme .ai-chat-header {
+    background: linear-gradient(135deg, #050505, #1a1a1a);
+}
+
+.ai-header-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ai-avatar-wrapper {
+    position: relative;
+}
+
+.ai-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #ff9900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.2);
+}
+
+.ai-status-dot {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #2ed573;
+    border: 2px solid #111;
+}
+
+.ai-profile-info {
+    text-transform: none;
+}
+
+.ai-profile-name {
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+}
+
+.ai-profile-title {
+    font-size: 10px;
+    color: #ff9900;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+.ai-close-btn {
+    background: none;
+    border: none;
+    color: #aaa;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.ai-close-btn:hover {
+    color: #fff;
+    transform: scale(1.1);
+}
+
+/* 4. KHU VỰC TIN NHẮN (CHAT MESSAGES AREA) */
+.ai-chat-body {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: rgba(245, 246, 250, 0.4);
+    scroll-behavior: smooth;
+}
+
+body.dark-theme .ai-chat-body {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* Scrollbar styling */
+.ai-chat-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.ai-chat-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.ai-chat-body::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 3px;
+}
+
+body.dark-theme .ai-chat-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Bong bóng chat */
+.ai-msg {
+    display: flex;
+    gap: 10px;
+    max-width: 85%;
+    align-self: flex-start;
+    animation: msg-slide-up 0.3s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes msg-slide-up {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.ai-msg-user {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.ai-msg-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: #333;
+    flex-shrink: 0;
+}
+
+body.dark-theme .ai-msg-avatar {
+    background: #333;
+    color: #fff;
+}
+
+.ai-msg-text-box {
+    background: #fff;
+    color: #222;
+    padding: 12px 16px;
+    border-radius: 0 16px 16px 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    font-size: 13px;
+    line-height: 1.5;
+    text-transform: none;
+}
+
+body.dark-theme .ai-msg-text-box {
+    background: #252525;
+    color: #e2e2e2;
+    box-shadow: none;
+}
+
+.ai-msg-user .ai-msg-text-box {
+    background: #ff9900;
+    color: #fff;
+    border-radius: 16px 0 16px 16px;
+    font-weight: 600;
+}
+
+/* Typing Indicator Animation */
+.ai-typing-indicator {
+    display: flex;
+    gap: 5px;
+    padding: 8px 12px;
+    align-items: center;
+}
+
+.ai-typing-dot {
+    width: 6px;
+    height: 6px;
+    background: #888;
+    border-radius: 50%;
+    animation: typing-bounce 1.4s infinite ease-in-out both;
+}
+
+.ai-typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.ai-typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typing-bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
+
+/* 5. GỢI Ý SẢN PHẨM TRỰC QUAN (DYNAMIC PRODUCT RECOMMENDATION CARDS) */
+.ai-recommendation-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+    max-width: 100%;
+}
+
+.ai-product-card {
+    display: flex;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    text-decoration: none;
+    color: inherit;
+    text-transform: none;
+}
+
+body.dark-theme .ai-product-card {
+    background: #1e1e1e;
+    border-color: #2a2a2a;
+    box-shadow: none;
+}
+
+.ai-product-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    border-color: #ff9900;
+}
+
+.ai-prod-img {
+    width: 90px;
+    height: 110px;
+    object-fit: cover;
+    background: #f8f8f8;
+    flex-shrink: 0;
+}
+
+.ai-prod-details {
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+}
+
+.ai-prod-name {
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    line-height: 1.3;
+    color: #111;
+}
+
+body.dark-theme .ai-prod-name {
+    color: #fff;
+}
+
+.ai-prod-desc {
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.4;
+}
+
+body.dark-theme .ai-prod-desc {
+    color: #aaa;
+}
+
+.ai-prod-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ai-prod-price {
+    font-size: 13px;
+    font-weight: 900;
+    color: #ff9900;
+}
+
+.ai-view-btn {
+    font-size: 10px;
+    font-weight: 900;
+    background: #111;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    transition: 0.2s;
+}
+
+.ai-product-card:hover .ai-view-btn {
+    background: #ff9900;
+    color: #fff;
+}
+
+/* 6. LỰA CHỌN GỢI Ý CỰC NHANH (QUICK ACTIONS / SUGGESTED QUESTIONS) */
+.ai-suggested-actions {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 10px 20px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    background: #fff;
+    flex-shrink: 0;
+}
+
+body.dark-theme .ai-suggested-actions {
+    background: #121212;
+    border-top-color: rgba(255,255,255,0.05);
+}
+
+.ai-suggested-actions::-webkit-scrollbar {
+    height: 4px;
+}
+
+.ai-suggested-actions::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 2px;
+}
+
+body.dark-theme .ai-suggested-actions::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.ai-action-chip {
+    white-space: nowrap;
+    background: #f1f2f6;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+    text-transform: none;
+}
+
+body.dark-theme .ai-action-chip {
+    background: #1e1e1e;
+    color: #cbd5e1;
+    border-color: #334155;
+}
+
+.ai-action-chip:hover {
+    background: #ff9900;
+    color: #fff;
+    border-color: #ff9900;
+}
+
+/* 7. Ô NHẬP TIN NHẮN (CHAT INPUT BAR) */
+.ai-chat-input-bar {
+    padding: 15px 20px;
+    background: #fff;
+    border-top: 1px solid #eee;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+body.dark-theme .ai-chat-input-bar {
+    background: #181818;
+    border-top-color: #2a2a2a;
+}
+
+.ai-input-wrapper {
+    flex: 1;
+    position: relative;
+}
+
+.ai-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #ddd;
+    border-radius: 24px;
+    outline: none;
+    font-size: 13px;
+    background: #f8f9fa;
+    color: #222;
+    transition: 0.2s;
+    text-transform: none;
+}
+
+body.dark-theme .ai-input {
+    background: #252525;
+    border-color: #3a3a3a;
+    color: #fff;
+}
+
+.ai-input:focus {
+    border-color: #ff9900;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(255, 153, 0, 0.15);
+}
+
+body.dark-theme .ai-input:focus {
+    background: #2e2e2e;
+}
+
+.ai-send-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #111;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: 0.3s;
+    flex-shrink: 0;
+}
+
+body.dark-theme .ai-send-btn {
+    background: #ff9900;
+}
+
+.ai-send-btn:hover {
+    background: #ff9900;
+    transform: scale(1.05);
+}
+
+body.dark-theme .ai-send-btn:hover {
+    background: #ff5e00;
+}
+
+/* Responsive screen height adjustments */
+@media (max-width: 480px) {
+    .ai-chat-portal {
+        bottom: 0;
+        right: 0;
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+        border: none;
+    }
+    
+    .ai-chat-bubble {
+        bottom: 20px;
+        right: 20px;
+    }
+}

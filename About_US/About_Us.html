@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới Thiệu Nhóm - TEAM C SỦI</title>
+
+    <!-- Thư viện Font Awesome để dùng các icon mạng xã hội -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <!-- Liên kết file CSS -->
+    <link rel="stylesheet" href="../Head_Footer.css">
+    <link rel="stylesheet" href="./About_Us.css">
+
+</head>
+
+
+<body>
+    <!-- Phần đầu trang (Header) -->
+    <div class="announcement-bar">
+        MIỄN PHÍ VẬN CHUYỂN CHO ĐƠN HÀNG TRÊN 1.000.000Đ
+    </div>
+
+    <header class="badhabits-header">
+        <div class="header-container">
+
+            <a href="../TrangChu.html" class="logo-box">
+                <span class="logo-main">C SỦI</span>
+                <span class="logo-sub">OFFICIAL STORE</span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="../MOST_POPULAR/MOST_POPULAR.html">MOST POPULAR</a>
+                <a href="../NEW_ARRIVALS/NEW_ARRIVALS.html">NEW ARRIVALS</a>
+
+                <div class="dropdown">
+                    <a href="#">CATALOG <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="../T-shirt/T-shirt.html">T-SHIRTS</a>
+                        <a href="../Hoodie/Hoodie.html">HOODIES</a>
+                        <a href="../Jackets/Jackets.html">JACKETS</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="#">COLLECTION <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="../Summer2024/Summer2024.html">SUMMER 2024</a>
+                        <a href="../Winter2023/Winter2023.html">WINTER 2023</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="#">INFORMATION <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="../CAREER/CAREER.html">CAREER</a>
+                        <a href="../STORE/STORE.html">STORE</a>
+                        <a href="./About_Us.html">About Us</a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="user-actions">
+                <!--Nút chỉnh sáng tối-->
+                <button id="themeToggleBtn" class="search-btn" style="margin-right: 15px; font-size: 20px;"
+                    onclick="toggleTheme()">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Tìm kiếm...">
+                    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+                <a href="../DangNhap/DangNhap.html">ĐĂNG NHẬP</a>
+                <a href="../LichSuDonHang.html" id="historyButton">LỊCH SỬ</a>
+                <a href="../GioHang/GioHang.html">GIỎ HÀNG (0)</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Phần nội dung chính (Main Content) -->
+    <section class="team-container">
+        <div class="team-card" onclick="openModal(0)">
+            <div class="card-img">
+                <img src="../img/Anh.jpg" alt="Nhóm trưởng">
+            </div>
+            <div class="card-info">
+                <h3>Dương Nhật Anh</h3>
+                <p class="role">Nhóm Trưởng / Fullstack</p>
+                <p class="student-id">MSSV: 425000177</p>
+            </div>
+        </div>
+
+        <div class="team-card" onclick="openModal(1)">
+            <div class="card-img">
+                <img src="../img/Tuyến.jpg" alt="Thành viên 2">
+            </div>
+            <div class="card-info">
+                <h3>Trần Quang Tuyến</h3>
+                <p class="role">Frontend Developer</p>
+                <p class="student-id">MSSV: 525000486</p>
+            </div>
+        </div>
+
+        <div class="team-card" onclick="openModal(2)">
+            <div class="card-img">
+                <img src="../img/Xoàn.jpg" alt="Thành viên 3">
+            </div>
+            <div class="card-info">
+                <h3>Cao Văn Hột Xoàn</h3>
+                <p class="role">UI Designer / Document Control</p>
+                <p class="student-id">MSSV: 525000462</p>
+            </div>
+        </div>
+
+        <div class="team-card" onclick="openModal(3)">
+            <div class="card-img">
+                <img src="../img/Doanh.jpg" alt="Thành viên 4">
+            </div>
+            <div class="card-info">
+                <h3>Phạm Tiến Doanh</h3>
+                <p class="role">Frontend Developer / UI/UX</p>
+                <p class="student-id">MSSV: 525000463</p>
+            </div>
+        </div>
+
+        <div class="team-card" onclick="openModal(4)">
+            <div class="card-img">
+                <img src="../img/Sáng.jpg" alt="Thành viên 5">
+            </div>
+            <div class="card-info">
+                <h3>Lê Nhật Sáng</h3>
+                <p class="role">Content Creator / Support</p>
+                <p class="student-id">MSSV: 425000117</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hộp thoại Modal (Hiển thị khi click vào thành viên) -->
+    <div id="memberModal" class="modal">
+        <div class="modal-content">
+            <!-- Nút đóng modal -->
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="modal-body">
+                <img id="modalImg" src="" alt="Avatar">
+                <div class="modal-text">
+                    <h2 id="modalName">Tên</h2>
+                    <h4 id="modalRole">Vai trò</h4>
+                    <p id="modalId">MSSV</p>
+                    <p id="modalDesc">Mô tả chi tiết công việc.</p>
+                    <!-- Icon mạng xã hội -->
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chân trang (Footer) -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>VỀ TEAM C SỦI</h3>
+                <p>Đồ án môn học Thiết kế Web.</p>
+                <p>Đại học Lạc Hồng (LHU)</p>
+                <p>TP. Biên Hòa, Đồng Nai.</p>
+            </div>
+            <div class="footer-col">
+                <h3>CHÍNH SÁCH</h3>
+                <a href="#">Chính sách bảo mật</a>
+                <a href="#">Chính sách đổi trả</a>
+                <a href="#">Điều khoản dịch vụ</a>
+                <a href="#">FAQs</a>
+            </div>
+            <div class="footer-col">
+                <h3>MẠNG XÃ HỘI</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>ĐĂNG KÝ NHẬN TIN</h3>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Nhập email của bạn..." required>
+                    <button type="submit">GỬI</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>COPYRIGHT © 2026 TEAM C SỦI - LHU. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <script src="../global.js"></script>
+
+
+    <!-- Liên kết file JavaScript -->
+    <script src="./About_Us.js"></script>
+</body>
+
+</html>
+
+
+<!-- Lê Nhật Sáng 425000117
+Phạm Tiến Doanh 525000463
+Trần Quang Tuyến 525000486
+Cao Văn Hột Xoàn 525000462
+Dương Nhật Anh 425000177 -->

@@ -1,0 +1,8 @@
+# System files
+.DS_Store
+Thumbs.db
+
+# Node modules & local configs (handled inside backend as well)
+backend/node_modules/
+backend/.env
+backend/*.log

@@ -1,0 +1,122 @@
+.history-container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 20px;
+    min-height: 50vh;
+}
+
+.history-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 900;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.order-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.order-header {
+    background: #f9f9f9;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.order-header-left {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+}
+
+.order-id {
+    font-size: 18px;
+    font-weight: bold;
+    color: #000;
+}
+
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.status-Pending {
+    background: #ffc107;
+    color: #000;
+}
+
+.status-Completed {
+    background: #28a745;
+    color: #fff;
+}
+
+.order-body {
+    padding: 20px;
+}
+
+.order-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.order-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.item-img {
+    width: 60px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+.item-details {
+    flex: 1;
+}
+
+.item-name {
+    font-weight: bold;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.item-qty-price {
+    font-size: 14px;
+    color: #666;
+}
+
+.order-footer {
+    padding: 15px 20px;
+    background: #fafafa;
+    border-top: 1px solid #ddd;
+    text-align: right;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.empty-history {
+    text-align: center;
+    padding: 50px;
+    font-size: 18px;
+    color: #666;
+    background: #f9f9f9;
+    border-radius: 8px;
+}

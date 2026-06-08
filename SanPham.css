@@ -1,0 +1,219 @@
+/* CSS CHO TRANG SẢN PHẨM & TÌM KIẾM CHUNG */
+
+.page-header {
+    background: #f8f9fa;
+    padding: 60px 0;
+    margin-bottom: 50px;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.page-title {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.breadcrumbs {
+    font-size: 13px;
+    color: #666;
+    font-weight: 600;
+}
+
+.breadcrumbs a {
+    color: #000;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.breadcrumbs a:hover {
+    color: #ff9900;
+}
+
+.breadcrumbs span {
+    color: #ff9900;
+}
+
+/* Shop Layout */
+.shop-layout {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 80px;
+}
+
+/* Sidebar */
+.shop-sidebar {
+    width: 250px;
+    flex-shrink: 0;
+}
+
+.filter-group {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.filter-title {
+    font-size: 16px;
+    font-weight: 900;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.filter-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.filter-list li {
+    margin-bottom: 12px;
+}
+
+.filter-list a {
+    text-decoration: none;
+    color: #666;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+}
+
+.filter-list a:hover, .filter-list a.active {
+    color: #ff9900;
+    padding-left: 5px;
+}
+
+.filter-list label {
+    color: #666;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-list input[type="radio"] {
+    accent-color: #000;
+    width: 16px;
+    height: 16px;
+}
+
+/* Shop Content */
+.shop-content {
+    flex-grow: 1;
+}
+
+.shop-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 10px 20px;
+    background: #f8f9fa;
+    border-radius: 6px;
+}
+
+#productCount {
+    font-size: 13px;
+    font-weight: 600;
+    color: #666;
+}
+
+.sort-select {
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+}
+
+.sort-select:focus {
+    border-color: #000;
+}
+
+/* Kế thừa Grid từ TrangChu.css nhưng điều chỉnh số cột */
+.shop-content .product-grid {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* Hiệu ứng Hover ảnh 2 */
+.product-image a {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.product-image .hover-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.premium-card:hover .hover-img {
+    opacity: 1;
+}
+
+/* No Result */
+.no-result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 0;
+    text-align: center;
+}
+
+.no-result i {
+    font-size: 60px;
+    color: #ddd;
+    margin-bottom: 20px;
+}
+
+.no-result h3 {
+    font-size: 24px;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.no-result p {
+    color: #666;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .shop-content .product-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 992px) {
+    .shop-layout { flex-direction: column; }
+    .shop-sidebar { width: 100%; display: flex; flex-wrap: wrap; gap: 20px; }
+    .filter-group { flex: 1; min-width: 200px; border-bottom: none; }
+}
+
+@media (max-width: 768px) {
+    .shop-content .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .shop-toolbar { flex-direction: column; gap: 15px; align-items: flex-start; }
+}
+
+/* Dark theme overrides */
+body.dark-theme .page-header { background: #1a1a1a; border-color: #333; }
+body.dark-theme .page-title { color: #fff; }
+body.dark-theme .breadcrumbs a { color: #fff; }
+body.dark-theme .shop-toolbar { background: #1a1a1a; }
+body.dark-theme .sort-select { background: #000; color: #fff; border-color: #333; }
+body.dark-theme .filter-title { color: #fff; }
+body.dark-theme .filter-list a, body.dark-theme .filter-list label { color: #aaa; }
+body.dark-theme .filter-list a:hover { color: #ff9900; }
+body.dark-theme .no-result h3 { color: #fff; }

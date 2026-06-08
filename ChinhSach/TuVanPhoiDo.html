@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CẨM NANG PHỐI ĐỒ MIX & MATCH - C SỦI OFFICIAL</title>
+    
+    <!-- Icon & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- CSS liên kết -->
+    <link rel="stylesheet" href="../Head_Footer.css">
+    <link rel="stylesheet" href="../TrangChu.css">
+    <link rel="stylesheet" href="TuVanPhoiDo.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="badhabits-header premium-header">
+        <div class="header-container container">
+            <a href="../TrangChu.html" class="logo-box">
+                <span class="logo-main">C SỦI</span>
+                <span class="logo-sub">OFFICIAL STORE</span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="../SanPham.html">ALL PRODUCTS</a>
+                <div class="dropdown">
+                    <a href="#">CATALOG <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-menu" id="catalogMenu"></div>
+                </div>
+            </nav>
+
+            <div class="user-actions">
+                <button id="themeToggleBtn" class="action-icon" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i></button>
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="TÌM KIẾM...">
+                    <button class="action-icon search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+                <a href="../DangNhap/DangNhap.html" id="authButton" class="action-icon"><i class="fa-regular fa-user"></i></a>
+                <a href="../GioHang/GioHang.html" class="cart-icon-wrapper action-icon">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count-badge cart-count" id="globalCartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="styling-hero" data-aos="fade-in">
+        <div class="container">
+            <h1>CẨM NANG MIX & MATCH</h1>
+            <p>Khám phá cẩm nang và bộ lọc phong cách tương tác để nâng tầm gu ăn mặc streetwear của sếp trong tích tắc cùng các thiết kế mang dấu ấn đậm chất chơi của C Sủi.</p>
+        </div>
+    </section>
+
+    <!-- Main Consulting Interactive Section -->
+    <main class="container consulting-section" data-aos="fade-up">
+        
+        <!-- Style Selector -->
+        <div class="style-selector">
+            <button class="style-btn active" onclick="selectStyle('streetwear', this)">🔥 STREETWEAR CÁ TÍNH</button>
+            <button class="style-btn" onclick="selectStyle('minimalist', this)">👕 TỐI GIẢN (MINIMALIST)</button>
+            <button class="style-btn" onclick="selectStyle('winter', this)">🧥 ẤM ÁP MÙA ĐÔNG</button>
+        </div>
+
+        <!-- Moodboard Outfit -->
+        <div class="moodboard-container" id="moodboardBox">
+            <!-- Đổ dữ liệu bằng JS -->
+        </div>
+
+        <!-- Recommended Products Title -->
+        <h2 class="section-title" style="margin-bottom: 40px;"><i class="fa-solid fa-star"></i> Món đồ gợi ý cho Outfit</h2>
+
+        <!-- Recommended Products Grid -->
+        <div class="recommended-products-grid" id="recommendedProductsGrid">
+            <!-- Đổ dữ liệu sản phẩm tương tác bằng JS -->
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3 class="footer-brand">C SỦI OFFICIAL</h3>
+                <p>Thương hiệu thời trang định hình phong cách cá nhân.</p>
+            </div>
+        </div>
+        <div class="footer-bottom container text-center">
+            <p>COPYRIGHT © 2026 TEAM C SỦI - LHU. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../mockData.js"></script>
+    <script src="../global.js"></script>
+    <script>
+        AOS.init({ once: true });
+
+        // Database Outfit Mix Match
+        const STYLES_DATA = {
+            streetwear: {
+                tag: "OUTFIT ĐƯỜNG PHỐ CỰC CHẤT",
+                title: "STREETWEAR BOLD STYLE",
+                desc: "Phong cách Streetwear cá tính đặc trưng bởi sự phóng khoáng, nổi loạn đầy tự tin. Phù hợp cho các buổi đi chơi, dạo phố cuối tuần hoặc gặp mặt hội nhóm chất chơi. Tông màu đen, rêu phối với quần baggy jean thụng cạp trễ là bộ đôi hủy diệt hack dáng cực đỉnh.",
+                tipsTitle: "Mẹo Phối Đồ Stylist C Sủi",
+                tips: [
+                    "Chọn áo phông oversize có họa tiết to (Graffiti Tee) tạo điểm nhấn mạnh mẽ.",
+                    "Khoác thêm Bomber hoặc Varsity Jacket để tạo layer dày dặn, che đi mọi khuyết điểm vai ngang.",
+                    "Kết hợp cùng giày sneaker đế bệt và quần Jean Baggy thụng để cân bằng tỷ lệ cơ thể.",
+                    "Đi kèm dây chuyền kim loại mảnh hoặc kính râm cá tính để hoàn thiện visual."
+                ],
+                productIds: [103, 301, 401]
+            },
+            minimalist: {
+                tag: "PHONG CÁCH TỐI GIẢN TINH TẾ",
+                title: "CLEAN & MINIMALIST LOOK",
+                desc: "Đơn giản nhưng không bao giờ lỗi mốt. Minimalist là sự tinh lọc của các gam màu trung tính cơ bản như kem, trắng, đen cùng phom dáng chuẩn mực. Đây là outfit cực kỳ đa năng phù hợp cho cả đi học, đi làm hay cà phê trà sữa hàng ngày.",
+                tipsTitle: "Mẹo Phối Đồ Minimalist",
+                tips: [
+                    "Lựa chọn áo thun trơn màu trơn (Basic Tee - Black hoặc Your Shadow - Cream) có chất cotton dày dặn đứng dáng.",
+                    "Hạn chế các phụ kiện rườm rà, tập trung vào form quần vừa vặn gọn gàng.",
+                    "Phối tone-sur-tone hoặc tương phản tương đối để giữ visual luôn sạch sẽ và tinh giản.",
+                    "Thích hợp phối kèm giày màu trắng cơ bản hoặc mũ lưỡi trai trơn màu."
+                ],
+                productIds: [101, 102, 202]
+            },
+            winter: {
+                tag: "ẤM ÁP MÙA LẠNH THỜI THƯỢNG",
+                title: "WARM WINTER LAYER",
+                desc: "Khi thời tiết trở lạnh, layer chính là chìa khóa vàng giúp sếp vừa giữ ấm tối đa vừa khoe trọn gu ăn mặc đỉnh chóp. Sự kết hợp tinh tế giữa Hoodie nỉ bông dày dặn cùng áo khoác da Varsity hay Bomber chống gió sẽ tạo nên một tổng thể vô cùng hài hòa.",
+                tipsTitle: "Mẹo Phối Đồ Mùa Đông",
+                tips: [
+                    "Mặc Hoodie zip khóa kéo hai chiều làm layer lót, để lộ nhẹ phần áo thun trắng bên trong.",
+                    "Khoác Varsity da hoặc Bomber cản gió bên ngoài để nhân đôi điểm ngầu và bảo vệ cơ thể.",
+                    "Mặc cùng quần baggy ống rộng hoặc quần jogger thun đứng dáng.",
+                    "Đi kèm giày thể thao sneaker cá tính để outfit mang đậm tinh thần thể thao năng động."
+                ],
+                productIds: [201, 302, 401]
+            }
+        };
+
+        // Render ban đầu khi load trang
+        document.addEventListener('DOMContentLoaded', () => {
+            selectStyle('streetwear');
+        });
+
+        // Hàm chọn và hiển thị phong cách tương tác
+        function selectStyle(styleKey, btn = null) {
+            // Thay đổi class active trên nút bấm
+            if (btn) {
+                document.querySelectorAll('.style-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            }
+
+            const data = STYLES_DATA[styleKey];
+            if (!data) return;
+
+            // Render Moodboard
+            const moodboardBox = document.getElementById('moodboardBox');
+            
+            // Lấy ngẫu nhiên hình ảnh minh họa cho phong cách
+            let moodImg = "../img/winetr.jpg";
+            if (styleKey === 'minimalist') moodImg = "../img/tshirt3.webp";
+            if (styleKey === 'winter') moodImg = "../img/Doanh.jpg";
+
+            moodboardBox.innerHTML = `
+                <div class="mood-img-wrapper" data-aos="fade-right">
+                    <img src="${moodImg}" alt="${data.title}" style="width:100%; height:320px; object-fit:cover; border-radius:12px;" onerror="this.src='https://via.placeholder.com/400x320'">
+                </div>
+                <div class="mood-info" data-aos="fade-left">
+                    <span class="mood-tag">${data.tag}</span>
+                    <h3 class="mood-title">${data.title}</h3>
+                    <p class="mood-desc">${data.desc}</p>
+                    <div class="styling-tips-box">
+                        <h4><i class="fa-solid fa-lightbulb" style="color:#ff9900;"></i> ${data.tipsTitle}</h4>
+                        <ul>
+                            ${data.tips.map(tip => `<li>${tip}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+
+            // Filter và Render các sản phẩm khuyến nghị tương ứng từ MOCK_PRODUCTS
+            const recommendedProductsGrid = document.getElementById('recommendedProductsGrid');
+            const productsList = typeof mappedProducts !== 'undefined' ? mappedProducts : [];
+            const filteredProds = productsList.filter(p => data.productIds.includes(p.id));
+
+            let productsHtml = '';
+            filteredProds.forEach(p => {
+                const badgeHtml = p.badges && p.badges.length > 0 
+                    ? p.badges.map(b => `<span class="badge badge-${b.toLowerCase()}">${b}</span>`).join('') 
+                    : '';
+                const oldPriceHtml = p.oldPrice 
+                    ? `<span class="old-price">${p.oldPrice.toLocaleString('vi-VN')}đ</span>` 
+                    : '';
+
+                productsHtml += `
+                    <div class="product-card" data-aos="zoom-in">
+                        <div class="product-img-box">
+                            ${badgeHtml}
+                            <a href="../ChiTiet/ChiTiet.html?id=${p.id}">
+                                <img src="${p.image}" class="product-img" alt="${p.name}" onerror="this.src='https://via.placeholder.com/300x350'">
+                                ${p.hoverImage ? `<img src="${p.hoverImage}" class="product-img-hover" alt="${p.name}" onerror="this.src='https://via.placeholder.com/300x350'">` : ''}
+                            </a>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title"><a href="../ChiTiet/ChiTiet.html?id=${p.id}">${p.name}</a></h3>
+                            <div class="product-price-box">
+                                <span class="current-price">${p.price.toLocaleString('vi-VN')}đ</span>
+                                ${oldPriceHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            recommendedProductsGrid.innerHTML = productsHtml;
+        }
+    </script>
+</body>
+</html>

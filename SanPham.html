@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SẢN PHẨM - C SỦI OFFICIAL</title>
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./Head_Footer.css">
+    <link rel="stylesheet" href="./TrangChu.css">
+    <link rel="stylesheet" href="./SanPham.css">
+</head>
+
+<body class="content">
+
+
+    <div class="announcement-bar">
+        <div class="marquee-content">
+            <span>🚀 MIỄN PHÍ VẬN CHUYỂN CHO ĐƠN HÀNG TRÊN 1.000.000Đ</span>
+            <span>🔥 BST SUMMER 2024 ĐÃ CHÍNH THỨC RA MẮT</span>
+            <span>💎 THÀNH VIÊN VIP GIẢM THÊM 10% TẤT CẢ ĐƠN HÀNG</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="badhabits-header premium-header">
+        <div class="header-container container">
+            <a href="./TrangChu.html" class="logo-box">
+                <span class="logo-main">C SỦI</span>
+                <span class="logo-sub">OFFICIAL STORE</span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="./SanPham.html">ALL PRODUCTS</a>
+                
+                <div class="dropdown">
+                    <a href="#">CATALOG <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-menu" id="catalogMenu">
+                        <!-- Đổ bằng JS -->
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <a href="#">COLLECTION <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-menu" id="collectionMenu">
+                        <!-- Đổ bằng JS -->
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="#">INFORMATION <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="./About_US/About_Us.html">About Us</a>
+                        <a href="./STORE/STORE.html">Store</a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="user-actions">
+                <button id="themeToggleBtn" class="action-icon" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i></button>
+
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="TÌM KIẾM...">
+                    <button class="action-icon search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+                
+                <a href="./DangNhap/DangNhap.html" id="authButton" class="action-icon"><i class="fa-regular fa-user"></i></a>
+                
+                <a href="./GioHang/GioHang.html" class="cart-icon-wrapper action-icon">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count-badge cart-count" id="globalCartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header" data-aos="fade-in">
+        <div class="container text-center">
+            <h1 id="pageTitle" class="page-title">TẤT CẢ SẢN PHẨM</h1>
+            <div class="breadcrumbs">
+                <a href="./TrangChu.html">Trang chủ</a> / <span id="breadcrumbCurrent">Sản phẩm</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Layout: Sidebar + Grid -->
+    <main class="container shop-layout">
+        
+        <!-- Sidebar Filter -->
+        <aside class="shop-sidebar" data-aos="fade-right">
+            <div class="filter-group">
+                <h3 class="filter-title">DANH MỤC</h3>
+                <ul class="filter-list" id="categoryFilterList">
+                    <li><a href="./SanPham.html" class="active">Tất cả</a></li>
+                    <!-- Sinh tự động từ mockData -->
+                </ul>
+            </div>
+
+            <div class="filter-group mt-4">
+                <h3 class="filter-title">KHOẢNG GIÁ</h3>
+                <ul class="filter-list">
+                    <li><label><input type="radio" name="price" value="all" checked> Tất cả</label></li>
+                    <li><label><input type="radio" name="price" value="under500"> Dưới 500,000đ</label></li>
+                    <li><label><input type="radio" name="price" value="500to1000"> 500,000đ - 1,000,000đ</label></li>
+                    <li><label><input type="radio" name="price" value="over1000"> Trên 1,000,000đ</label></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Product Content -->
+        <div class="shop-content">
+            <div class="shop-toolbar" data-aos="fade-up">
+                <div class="toolbar-left">
+                    <span id="productCount">Hiển thị 0 sản phẩm</span>
+                </div>
+                <div class="toolbar-right">
+                    <select class="sort-select" id="sortSelect">
+                        <option value="newest">Mới nhất</option>
+                        <option value="priceAsc">Giá: Thấp đến Cao</option>
+                        <option value="priceDesc">Giá: Cao đến Thấp</option>
+                        <option value="nameAsc">Tên: A-Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="product-grid" id="mainProductGrid">
+                <!-- Render từ JS -->
+            </div>
+
+            <div id="noResult" class="no-result" style="display: none;">
+                <i class="fa-solid fa-box-open"></i>
+                <h3>Không tìm thấy sản phẩm nào!</h3>
+                <p>Vui lòng thử lại với từ khóa hoặc bộ lọc khác.</p>
+                <a href="./SanPham.html" class="slide-btn mt-3" style="background:#000; color:#fff;">XEM TẤT CẢ</a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <!-- Đã được tối ưu ở TrangChu.css -->
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3 class="footer-brand">C SỦI OFFICIAL</h3>
+                <p>Thương hiệu thời trang định hình phong cách cá nhân.</p>
+            </div>
+            <div class="footer-col">
+                <h3>VỀ CHÚNG TÔI</h3>
+                <a href="#">Hệ thống cửa hàng</a>
+            </div>
+            <div class="footer-col">
+                <h3>HỖ TRỢ</h3>
+                <a href="#">Chính sách đổi trả</a>
+            </div>
+            <div class="footer-col">
+                <h3>LIÊN HỆ</h3>
+                <p><i class="fa-solid fa-envelope me-2"></i> contact@csui.vn</p>
+            </div>
+        </div>
+        <div class="footer-bottom container text-center">
+            <p>COPYRIGHT © 2026 TEAM C SỦI - LHU. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="./api.js"></script>
+    <script src="./mockData.js"></script>
+    <script src="./global.js"></script>
+
+    <script>
+        AOS.init({ once: true, offset: 50, duration: 600 });
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const categorySlug = urlParams.get('category');
+            const searchQuery = urlParams.get('search');
+
+            let filteredProducts = [];
+
+            // Ưu tiên lấy từ API
+            try {
+                const apiParams = {};
+                if (categorySlug) apiParams.category = categorySlug;
+                if (searchQuery) apiParams.search = searchQuery;
+                apiParams.limit = 100;
+
+                const result = await ProductAPI.getAll(apiParams);
+                if (result.ok && result.data && result.data.success) {
+                    filteredProducts = mapApiProducts(result.data.data);
+                    window.MOCK_PRODUCTS = filteredProducts;
+                    console.log(`✅ Đã tải ${filteredProducts.length} sản phẩm từ API`);
+                }
+            } catch (err) {
+                console.warn('⚠️ API không khả dụng, dùng mockData');
+            }
+
+            // Fallback: dùng mockData nếu API không có dữ liệu
+            if (filteredProducts.length === 0) {
+                filteredProducts = [...(window.mappedProducts || window.MOCK_PRODUCTS)];
+                if (categorySlug) {
+                    filteredProducts = filteredProducts.filter(p => p.categorySlug === categorySlug);
+                } else if (searchQuery) {
+                    const query = searchQuery.toLowerCase();
+                    filteredProducts = filteredProducts.filter(p => p.name.toLowerCase().includes(query));
+                }
+            }
+            
+            // Render filter danh mục bên trái
+            const catList = document.getElementById('categoryFilterList');
+            if (window.MOCK_CATEGORIES && catList) {
+                let html = `<li><a href="./SanPham.html" class="${!categorySlug && !searchQuery ? 'active' : ''}">Tất cả</a></li>`;
+                window.MOCK_CATEGORIES.forEach(cat => {
+                    html += `<li><a href="./SanPham.html?category=${cat.slug}" class="${categorySlug === cat.slug ? 'active' : ''}">${cat.name}</a></li>`;
+                });
+                catList.innerHTML = html;
+            }
+
+            // Cập nhật tiêu đề
+            const pageTitle = document.getElementById('pageTitle');
+            const breadcrumb = document.getElementById('breadcrumbCurrent');
+
+            if (categorySlug) {
+                const cat = window.MOCK_CATEGORIES ? window.MOCK_CATEGORIES.find(c => c.slug === categorySlug) : null;
+                if (cat) {
+                    pageTitle.innerText = cat.name.toUpperCase();
+                    breadcrumb.innerText = cat.name;
+                }
+            } else if (searchQuery) {
+                pageTitle.innerText = `KẾT QUẢ CHO "${searchQuery.toUpperCase()}"`;
+                breadcrumb.innerText = "Tìm kiếm";
+            }
+
+            renderGrid(filteredProducts);
+
+            // Lọc theo Giá
+            const priceRadios = document.querySelectorAll('input[name="price"]');
+            priceRadios.forEach(radio => {
+                radio.addEventListener('change', () => {
+                    applyFiltersAndSort(filteredProducts);
+                });
+            });
+
+            // Sort
+            const sortSelect = document.getElementById('sortSelect');
+            if (sortSelect) {
+                sortSelect.addEventListener('change', () => {
+                    applyFiltersAndSort(filteredProducts);
+                });
+            }
+        });
+
+        function applyFiltersAndSort(baseProducts) {
+            let result = [...baseProducts];
+            
+            const priceVal = document.querySelector('input[name="price"]:checked').value;
+            if (priceVal === 'under500') result = result.filter(p => p.price < 500000);
+            else if (priceVal === '500to1000') result = result.filter(p => p.price >= 500000 && p.price <= 1000000);
+            else if (priceVal === 'over1000') result = result.filter(p => p.price > 1000000);
+
+            const sortVal = document.getElementById('sortSelect').value;
+            if (sortVal === 'priceAsc') result.sort((a,b) => a.price - b.price);
+            else if (sortVal === 'priceDesc') result.sort((a,b) => b.price - a.price);
+            else if (sortVal === 'nameAsc') result.sort((a,b) => a.name.localeCompare(b.name));
+            else result.sort((a,b) => b.id - a.id);
+
+            renderGrid(result);
+        }
+
+        function renderGrid(products) {
+            const grid = document.getElementById('mainProductGrid');
+            const count = document.getElementById('productCount');
+            const noResult = document.getElementById('noResult');
+
+            count.innerText = `Hiển thị ${products.length} sản phẩm`;
+
+            if (products.length === 0) {
+                grid.innerHTML = '';
+                grid.style.display = 'none';
+                noResult.style.display = 'flex';
+                return;
+            }
+
+            grid.style.display = 'grid';
+            noResult.style.display = 'none';
+            grid.innerHTML = products.map((p, index) => {
+                const delay = (index % 5) * 100;
+                
+                let badgeHtml = '';
+                if (p.badges && p.badges.length > 0) {
+                    const badgeClass = p.badges[0] === 'SALE' ? 'badge-sale' : (p.badges[0] === 'HOT' ? 'badge-hot' : 'badge-new');
+                    badgeHtml = `<span class="badge ${badgeClass}">${p.badges[0]}</span>`;
+                }
+
+                let oldPriceHtml = p.oldPrice ? `<p class="product-price-old">${p.oldPrice.toLocaleString('vi-VN')}đ</p>` : '';
+
+                const wishlist = JSON.parse(localStorage.getItem('csui_wishlist')) || [];
+                const isLoved = wishlist.includes(p.id);
+                const heartClass = isLoved ? 'fa-solid' : 'fa-regular';
+                const heartColor = isLoved ? 'style="color: #ff4757;"' : '';
+
+                return `
+                    <div class="product-card premium-card" data-aos="fade-up" data-aos-delay="${delay}">
+                        <div class="product-image">
+                            ${badgeHtml}
+                            <button class="wishlist-btn" onclick="toggleWishlist(${p.id}, this)"><i class="${heartClass} fa-heart" ${heartColor}></i></button>
+                            
+                            <a href="./ChiTiet/ChiTiet.html?id=${p.id}">
+                                <img src="${p.image}" class="main-img" onerror="this.src='https://via.placeholder.com/300x400'">
+                                ${p.hoverImage ? `<img src="${p.hoverImage}" class="hover-img" onerror="this.style.display='none'">` : ''}
+                            </a>
+                            
+                            <div class="card-overlay-actions">
+                                <button class="action-btn quick-view-btn" onclick="openQuickViewModal(${p.id})"><i class="fa-regular fa-eye"></i></button>
+                                <button class="action-btn add-cart-btn" onclick="addDirectlyToCart(${p.id})"><i class="fa-solid fa-cart-plus"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <a href="./ChiTiet/ChiTiet.html?id=${p.id}" class="product-title">${p.name}</a>
+                            <div class="price-box">
+                                <p class="product-price">${p.price.toLocaleString('vi-VN')}đ</p>
+                                ${oldPriceHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function addDirectlyToCart(id) {
+            const product = window.MOCK_PRODUCTS.find(p => p.id === id);
+            if (!product) return;
+
+            let cart = JSON.parse(localStorage.getItem('csui_cart')) || [];
+            const size = product.sizes ? product.sizes[0] : 'Freesize';
+            const existingItemIndex = cart.findIndex(item => item.id === id && item.size === size);
+            
+            if (existingItemIndex > -1) {
+                cart[existingItemIndex].quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    size: size,
+                    quantity: 1
+                });
+            }
+            
+            localStorage.setItem('csui_cart', JSON.stringify(cart));
+            updateCartUI();
+            showToast(`Đã thêm ${product.name} vào giỏ!`, 'success');
+
+            if (isLoggedIn()) {
+                await CartAPI.add(product.id, size, 1);
+            }
+        }
+
+        
+    </script>
+</body>
+</html>

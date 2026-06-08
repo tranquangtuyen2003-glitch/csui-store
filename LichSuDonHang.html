@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LỊCH SỬ ĐƠN HÀNG - TEAM C SỦI</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./Head_Footer.css">
+
+    <link rel="stylesheet" href="./LichSuDonHang.css">
+</head>
+
+<body>
+    <header class="badhabits-header">
+        <div class="header-container">
+
+            <a href="./TrangChu.html" class="logo-box">
+                <span class="logo-main">C SỦI</span>
+                <span class="logo-sub">OFFICIAL STORE</span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="./MOST_POPULAR/MOST_POPULAR.html">MOST POPULAR</a>
+                <a href="./NEW_ARRIVALS/NEW_ARRIVALS.html">NEW ARRIVALS</a>
+
+                <div class="dropdown">
+                    <a href="#">CATALOG <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="./T-shirt/T-shirt.html">T-SHIRTS</a>
+                        <a href="./Hoodie/Hoodie.html">HOODIES</a>
+                        <a href="./Jackets/Jackets.html">JACKETS</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="#">COLLECTION <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="./Summer2024/Summer2024.html">SUMMER 2024</a>
+                        <a href="./Winter2023/Winter2023.html">WINTER 2023</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="#">INFORMATION <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="./CAREER/CAREER.html">CAREER</a>
+                        <a href="./STORE/STORE.html">STORE</a>
+                        <a href="./About_US/About_Us.html">About Us</a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="user-actions">
+                <button id="themeToggleBtn" class="search-btn" style="margin-right: 15px; font-size: 20px;"
+                    onclick="toggleTheme()">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Tìm kiếm...">
+                    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+                <a href="./DangNhap/DangNhap.html" id="authButton">ĐĂNG NHẬP</a>
+                <a href="./LichSuDonHang.html" id="historyButton">LỊCH SỬ</a>
+                <a href="./GioHang/GioHang.html">GIỎ HÀNG</a>
+            </div>
+    </header>
+
+    <main class="history-container">
+        <h2 class="history-title">LỊCH SỬ MUA HÀNG CỦA BẠN</h2>
+        <div id="orderContent">
+            <p style="text-align: center;">Đang tải dữ liệu từ máy chủ...</p>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-bottom container">
+            <p>COPYRIGHT © 2026 TEAM C SỦI - LHU. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <script src="./api.js"></script>
+    <script src="./global.js"></script>
+    <script>
+        async function loadOrderHistory() {
+            const contentDiv = document.getElementById('orderContent');
+            const logged = localStorage.getItem('csui_logged_in');
+
+            if (logged !== 'true') {
+                contentDiv.innerHTML = '<div class="empty-history"><i class="fa-solid fa-lock" style="font-size: 40px; margin-bottom: 15px; color: #ccc;"></i><br>Vui lòng <strong><a href="./DangNhap/DangNhap.html" style="color: black;">ĐĂNG NHẬP</a></strong> để xem lịch sử mua hàng!</div>';
+                return;
+            }
+
+            try {
+                // ========== GỌI BACKEND API ==========
+                const result = await OrderAPI.getAll();
+
+                if (result.ok && result.data && result.data.success) {
+                    const orders = result.data.data;
+
+                    if (orders.length > 0) {
+                        let html = '';
+
+                        orders.forEach(order => {
+                            // Map trạng thái sang CSS class
+                            const statusMap = {
+                                'pending': { text: 'Đang xử lý', class: 'status-Pending' },
+                                'confirmed': { text: 'Đã xác nhận', class: 'status-Completed' },
+                                'shipping': { text: 'Đang giao', class: 'status-Pending' },
+                                'delivered': { text: 'Đã giao', class: 'status-Completed' },
+                                'cancelled': { text: 'Đã hủy', class: 'status-Cancelled' },
+                            };
+                            const statusInfo = statusMap[order.status] || { text: order.status, class: 'status-Pending' };
+
+                            // Render items
+                            let itemsHtml = '';
+                            if (order.items && order.items.length > 0) {
+                                order.items.forEach(item => {
+                                    const imgSrc = item.image ? `./img/${item.image}` : 'https://via.placeholder.com/60x80?text=No+Img';
+                                    itemsHtml += `
+                                        <div class="order-item">
+                                            <img src="${imgSrc}" class="item-img" onerror="this.src='https://via.placeholder.com/60x80?text=No+Img'">
+                                            <div class="item-details">
+                                                <div class="item-name">${item.name || 'Sản phẩm'}</div>
+                                                <div class="item-qty-price">Size: ${item.size || 'Mặc định'} | Số lượng: ${item.quantity} x ${parseInt(item.unit_price || item.price).toLocaleString('vi-VN')}đ</div>
+                                            </div>
+                                        </div>
+                                    `;
+                                });
+                            } else {
+                                itemsHtml = `<div class="order-item"><div class="item-details"><div class="item-name">${order.item_count || 0} sản phẩm</div></div></div>`;
+                            }
+
+                            // Format ngày
+                            const orderDate = new Date(order.created_at).toLocaleDateString('vi-VN', {
+                                year: 'numeric', month: '2-digit', day: '2-digit',
+                                hour: '2-digit', minute: '2-digit'
+                            });
+
+                            html += `
+                                <div class="order-card">
+                                    <div class="order-header">
+                                        <div class="order-header-left">
+                                            <div class="order-id">ĐƠN HÀNG #${order.id}</div>
+                                            <div>Ngày đặt: ${orderDate}</div>
+                                            <div>Giao đến: ${order.shipping_address || 'N/A'}</div>
+                                        </div>
+                                        <div><span class="status-badge ${statusInfo.class}">${statusInfo.text}</span></div>
+                                    </div>
+                                    <div class="order-body">
+                                        ${itemsHtml}
+                                    </div>
+                                    <div class="order-footer">
+                                        Tổng Tiền: ${parseInt(order.total_amount).toLocaleString('vi-VN')}đ
+                                    </div>
+                                </div>
+                            `;
+                        });
+
+                        contentDiv.innerHTML = html;
+                    } else {
+                        contentDiv.innerHTML = '<div class="empty-history">Bạn chưa có đơn hàng nào. Hãy shopping thôi!</div>';
+                    }
+                    return;
+                }
+            } catch (error) {
+                console.warn('API không khả dụng:', error);
+            }
+
+            // Fallback: hiển thị thông báo lỗi
+            contentDiv.innerHTML = '<div class="empty-history">Không thể kết nối đến server. Vui lòng thử lại sau!</div>';
+        }
+
+        document.addEventListener('DOMContentLoaded', loadOrderHistory);
+    </script>
+</body>
+
+</html>

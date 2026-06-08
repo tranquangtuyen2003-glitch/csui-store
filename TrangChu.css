@@ -1,0 +1,646 @@
+/* ==========================================
+   CSS DÀNH RIÊNG CHO TRANG CHỦ (PREMIUM UI)
+   ========================================== */
+
+/* 1. MARQUEE ANNOUNCEMENT BAR */
+.announcement-bar {
+    background: linear-gradient(90deg, #000, #1a1a1a, #000);
+    color: #fff;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 10px 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #333;
+    position: relative;
+    z-index: 1001; /* Trên cả header */
+}
+
+.marquee-content {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+}
+
+.marquee-content span {
+    margin-right: 50px;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* 2. PREMIUM HEADER (Glassmorphism & Sticky) */
+.premium-header {
+    position: sticky;
+    top: 0;
+    background: rgba(0, 0, 0, 0.85) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.premium-header.scrolled {
+    background: rgba(0, 0, 0, 0.95) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.action-icon {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-icon:hover {
+    color: #ff9900;
+    transform: scale(1.1);
+}
+
+
+
+/* 3. HERO SLIDER (SWIPER) */
+.hero-slider {
+    width: 100%;
+    height: 85vh; /* Cao gần hết màn hình */
+    background-color: #000;
+    position: relative;
+}
+
+.hero-slider .swiper-slide {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-slider img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    transform: scale(1.05); /* Zoom in nhẹ khi bắt đầu */
+    transition: transform 6s ease-out;
+}
+
+.swiper-slide-active img {
+    transform: scale(1); /* Zoom out chậm tạo cảm giác điện ảnh */
+}
+
+.slide-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.4) 100%);
+    z-index: 2;
+}
+
+.slide-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    color: #fff;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.slide-title {
+    font-size: 4rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.slide-desc {
+    font-size: 1.2rem;
+    font-weight: 300;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+    color: #ddd;
+}
+
+.slide-btn {
+    display: inline-block;
+    padding: 15px 40px;
+    background: #fff;
+    color: #000;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 2px;
+    border-radius: 0; /* Nút vuông chuyên nghiệp */
+    transition: all 0.3s;
+}
+
+.slide-btn:hover {
+    background: #ff9900;
+    color: #fff;
+}
+
+/* Swiper Controls Customization */
+.swiper-button-next, .swiper-button-prev {
+    color: #fff !important;
+    opacity: 0.5;
+    transition: 0.3s;
+}
+.swiper-button-next:hover, .swiper-button-prev:hover {
+    opacity: 1;
+    color: #ff9900 !important;
+}
+.swiper-pagination-bullet {
+    background: #fff !important;
+    opacity: 0.5 !important;
+}
+.swiper-pagination-bullet-active {
+    background: #ff9900 !important;
+    opacity: 1 !important;
+    width: 24px !important;
+    border-radius: 4px !important;
+}
+
+/* 4. PREMIUM COLLECTION PROMO */
+.collection-promo {
+    margin: 80px auto;
+}
+
+.promo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.premium-promo {
+    position: relative;
+    display: block;
+    height: 450px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #fff;
+}
+
+.premium-promo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.promo-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60%;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    transition: 0.3s;
+}
+
+.promo-content {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    right: 30px;
+    z-index: 2;
+}
+
+.promo-subtitle {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #ff9900;
+    display: block;
+    margin-bottom: 5px;
+    transform: translateY(10px);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.promo-title {
+    font-size: 24px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    color: #fff;
+    transition: all 0.4s ease;
+}
+
+.promo-link {
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transform: translateY(10px);
+    opacity: 0;
+    transition: all 0.4s ease 0.1s;
+    color: #fff;
+}
+
+.premium-promo:hover img {
+    transform: scale(1.08);
+}
+
+.premium-promo:hover .promo-subtitle,
+.premium-promo:hover .promo-link {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.premium-promo:hover .promo-overlay {
+    height: 80%;
+    background: linear-gradient(to top, rgba(0,0,0,0.95), transparent);
+}
+
+/* 5. KHU VỰC SẢN PHẨM */
+.product-page-main {
+    margin-bottom: 80px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+    border-bottom: 1px solid #eaeaea;
+    padding-bottom: 15px;
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.view-all-link {
+    font-size: 12px;
+    font-weight: 700;
+    color: #666;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: 0.3s;
+}
+
+.view-all-link:hover {
+    color: #ff9900;
+}
+
+/* Premium Product Card */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.premium-card {
+    position: relative;
+    background: #fff;
+    transition: all 0.3s;
+}
+
+.premium-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-image {
+    position: relative;
+    background: #f8f8f8;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.premium-card:hover .product-image img {
+    transform: scale(1.05);
+}
+
+/* Overlay Actions (Quick view, Add to cart) */
+.card-overlay-actions {
+    position: absolute;
+    bottom: -50px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+    background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+    transition: bottom 0.3s ease;
+}
+
+.premium-card:hover .card-overlay-actions {
+    bottom: 0;
+}
+
+.action-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    color: #000;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.action-btn:hover {
+    background: #000;
+    color: #fff;
+}
+
+.add-cart-btn:hover {
+    background: #ff9900; /* Nút mua có màu riêng */
+    color: #fff;
+}
+
+/* Nút Wishlist góc trên */
+.wishlist-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #fff;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 14px;
+    cursor: pointer;
+    z-index: 10;
+    transition: 0.3s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    opacity: 0;
+}
+
+.premium-card:hover .wishlist-btn {
+    opacity: 1;
+}
+
+.wishlist-btn:hover {
+    color: #ff4757;
+}
+
+/* Badges */
+.badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 4px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #fff;
+    z-index: 10;
+    letter-spacing: 1px;
+}
+
+.badge-hot { background: #000; }
+.badge-new { background: #28a745; }
+.badge-sale { background: #dc3545; }
+.badge-trend { background: #6f42c1; }
+
+/* Chi tiết sản phẩm */
+.product-details {
+    padding: 15px 0;
+    text-align: center;
+}
+
+.product-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #111;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 5px;
+    transition: 0.3s;
+}
+
+.product-title:hover {
+    color: #ff9900;
+}
+
+.price-box {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    align-items: center;
+}
+
+.product-price {
+    font-size: 13px;
+    font-weight: 700;
+    color: #000;
+    margin: 0;
+}
+
+.product-price-old {
+    font-size: 11px;
+    color: #999;
+    text-decoration: line-through;
+    margin: 0;
+}
+
+/* 6. NEWSLETTER SECTION */
+.newsletter-section {
+    background: #f8f9fa;
+    padding: 80px 0;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.newsletter-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.newsletter-text h2 {
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.newsletter-text p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.premium-newsletter-form {
+    display: flex;
+    border-bottom: 2px solid #000;
+}
+
+.premium-newsletter-form input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 15px 0;
+    font-size: 14px;
+    outline: none;
+}
+
+.premium-newsletter-form button {
+    background: none;
+    border: none;
+    font-weight: 900;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0 15px;
+    transition: 0.3s;
+}
+
+.premium-newsletter-form button:hover {
+    color: #ff9900;
+}
+
+/* 7. PHÂN TRANG & NÚT FLOAT TỐI GIẢN */
+.shop-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 50px;
+}
+
+.shop-pagination a {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #000;
+    font-weight: 700;
+    font-size: 14px;
+    border: 1px solid #eaeaea;
+    transition: 0.3s;
+}
+
+.shop-pagination a.active, .shop-pagination a:hover {
+    background: #000;
+    color: #fff;
+    border-color: #000;
+}
+
+.floating-actions {
+    position: fixed;
+    bottom: 105px;
+    right: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 999;
+}
+
+.float-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #fff;
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.float-zalo {
+    background: #0068FF;
+    color: #fff;
+}
+
+.float-up {
+    background: #000;
+    color: #fff;
+}
+
+.float-btn:hover {
+    transform: translateY(-5px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+    .product-grid { grid-template-columns: repeat(4, 1fr); }
+    .hero-slider { height: 70vh; }
+    .slide-title { font-size: 3.5rem; }
+}
+
+@media (max-width: 992px) {
+    .product-grid { grid-template-columns: repeat(3, 1fr); }
+    .promo-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-slider { height: 60vh; }
+    .slide-title { font-size: 3rem; }
+}
+
+@media (max-width: 768px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .promo-grid { grid-template-columns: 1fr; }
+    .premium-promo { height: 350px; }
+    .hero-slider { height: 50vh; }
+    .slide-title { font-size: 2.5rem; }
+    .slide-desc { font-size: 1rem; }
+}
+
+@media (max-width: 576px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .hero-slider { height: 60vh; } /* Tăng lại chiều cao cho mobile để text không bị ép */
+    .slide-title { font-size: 2rem; }
+    .product-details { padding: 10px 0; }
+    .product-title { font-size: 11px; }
+}
+
+/* FIX DARK THEME VỚI GIAO DIỆN MỚI */
+body.dark-theme .product-page-main .section-title { color: #fff; }
+body.dark-theme .premium-card { background: #1a1a1a; }
+body.dark-theme .product-title { color: #f1f1f1; }
+body.dark-theme .product-price { color: #fff; }
+body.dark-theme .product-image { background: #222; }
+body.dark-theme .newsletter-section { background: #1a1a1a; color: #fff; }
+body.dark-theme .newsletter-text p { color: #aaa; }
+body.dark-theme .premium-newsletter-form { border-color: #555; }
+body.dark-theme .premium-newsletter-form input { color: #fff; }
+body.dark-theme .premium-newsletter-form button { color: #fff; }
+body.dark-theme .shop-pagination a { border-color: #333; color: #fff; }
+body.dark-theme .shop-pagination a.active, body.dark-theme .shop-pagination a:hover { background: #ff9900; border-color: #ff9900; }
+
+.shop-pagination a.disabled {
+    opacity: 0.3 !important;
+    pointer-events: none;
+    cursor: not-allowed;
+}

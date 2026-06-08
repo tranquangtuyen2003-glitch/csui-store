@@ -1,0 +1,215 @@
+/* Khoảng cách cho phần khối nội dung chính của trang */
+.product-page-main {
+    margin-top: 20px; /* Cách header ở trên 20px */
+    margin-bottom: 60px; /* Cách footer ở dưới 60px */
+}
+
+/* === CSS CHO BREADCRUMB (Đường dẫn TRANG CHỦ / TOPS) === */
+.breadcrumb {
+    font-size: 11px; /* Cỡ chữ nhỏ vừa phải */
+    color: #999; /* Màu xám nhạt */
+    margin-bottom: 20px; /* Cách thành phần bên dưới 20px */
+    font-weight: 700; /* In đậm chữ */
+}
+.breadcrumb a {
+    color: #999; /* Chữ link màu xám */
+    text-decoration: none; /* Bỏ gạch chân của thẻ link */
+    transition: 0.3s; /* Hiệu ứng chuyển màu mượt trong 0.3 giây */
+}
+.breadcrumb a:hover { 
+    color: #000; /* Khi đưa chuột vào chữ sẽ đổi thành màu đen */
+}
+.breadcrumb span { 
+    color: #000; /* Thẻ span (chữ TOPS) mặc định màu đen báo hiệu đang ở trang này */
+}
+
+/* === CSS CHO THANH BỘ LỌC === */
+.filter-bar {
+    border-top: 1px solid #eaeaea; /* Kẻ viền mỏng màu xám nhạt ở trên */
+    border-bottom: 1px solid #eaeaea; /* Kẻ viền mỏng ở dưới */
+    padding: 15px 0; /* Khoảng cách trên dưới viền là 15px */
+    margin-bottom: 30px; /* Cách sản phẩm ở dưới 30px */
+    font-size: 11px; /* Cỡ chữ */
+    font-weight: 700; /* In đậm */
+    display: flex; /* Bật Flexbox để dàn hàng ngang */
+    align-items: center; /* Canh giữa icon phễu và chữ */
+    gap: 10px; /* Tạo khoảng trống 10px giữa icon và chữ */
+    cursor: pointer; /* Đổi chuột thành hình bàn tay khi trỏ vào */
+    color: #666; /* Chữ màu xám */
+}
+.filter-bar:hover { 
+    color: #000; /* Hover vào đổi thành đen */
+}
+
+/* === CSS CHO LƯỚI SẢN PHẨM === */
+.product-grid {
+    display: grid; /* Bật chế độ Grid (Lưới) để chia cột */
+    grid-template-columns: repeat(4, 1fr); /* Chia đều thành 4 cột bằng nhau (1fr) */
+    gap: 20px; /* Khoảng cách giữa các cột và các hàng là 20px */
+}
+
+/* Khung bọc riêng từng sản phẩm (Ép chiều cao bằng nhau) */
+.product-card {
+    display: flex; 
+    flex-direction: column; /* Xếp khung ảnh ở trên, thông tin ở dưới */
+    height: 100%;
+}
+
+/* Khung vuông nền xám chứa ảnh áo (Ép tỷ lệ 1:1) */
+.product-image {
+    background-color: #f5f5f5; /* Mã màu xám nhạt */
+    position: relative; /* Đặt làm gốc để nhãn Badge bám vào */
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Ép thành hình vuông tuyệt đối */
+    overflow: hidden; /* Cắt bỏ phần ảnh lồi ra ngoài */
+    display: flex; /* Dùng flex để canh giữa ảnh */
+    align-items: center; /* Canh giữa theo chiều dọc */
+    justify-content: center; /* Canh giữa theo chiều ngang */
+    cursor: pointer; /* Trỏ chuột biến thành bàn tay */
+    transition: 0.3s; /* Hiệu ứng mượt 0.3s */
+}
+.product-image:hover {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* Hover vào tạo bóng đổ mờ xung quanh khung xám */
+}
+
+/* Cài đặt cho hình ảnh cái áo (Phủ kín khung vuông giống trong hình) */
+.product-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; /* Ép ảnh tự động giãn/cắt để lấp kín khung vuông mà không bị méo */
+    transition: 0.5s ease;
+}
+
+/* Nhãn Badge góc trái (SIGNATURE, HOT, TREND, NEW ARRIVAL) giống trong hình */
+.badge {
+    position: absolute; 
+    top: 10px; 
+    left: 10px; 
+    padding: 4px 8px; 
+    font-size: 10px; 
+    font-weight: 700; 
+    color: #fff; /* Đổi sang màu trắng để nổi bật */
+    background-color: #333; /* Màu nền mặc định */
+    border-radius: 3px; /* Bo góc nhẹ */
+    letter-spacing: 0.5px; 
+    z-index: 2;
+}
+
+/* Khu vực thông tin tên áo, giá, nút mua (Căn đều đáy ngang nhau) */
+.product-details {
+    display: flex; /* Dàn ngang thông tin áo và nút cộng */
+    justify-content: space-between; /* Đẩy thông tin sang trái, nút cộng sang phải */
+    align-items: flex-start; /* Canh đỉnh ngang hàng với nhau */
+    padding-top: 15px; /* Cách khung ảnh phía trên 15px */
+    flex-grow: 1; /* Ép phần chữ giãn ra để các nút mua hàng luôn ngang hàng với nhau */
+}
+
+/* Khung bên trái (Chứa tên và giá) */
+.product-info-left {
+    display: flex; 
+    flex-direction: column; /* Xếp tên áo nằm trên giá tiền */
+    gap: 6px; /* Khoảng cách giữa tên và giá là 6px */
+}
+
+.product-title {
+    font-size: 11px; 
+    font-weight: 700; 
+    cursor: pointer; 
+}
+.product-title:hover { 
+    color: #8C2F2F; /* Hover vào tên áo đổi sang màu đỏ mận */
+}
+
+.product-price {
+    font-size: 11px; 
+    font-weight: 400; /* Giá không in đậm */
+    color: #333; 
+}
+
+/* Nút thêm vào giỏ hàng (Icon dấu cộng) */
+.add-to-cart-btn {
+    background: none; /* Bỏ nền của nút */
+    border: none; /* Bỏ viền của nút */
+    font-size: 14px; /* Chỉnh to icon */
+    cursor: pointer; 
+    color: #000; 
+    transition: 0.3s; 
+}
+.add-to-cart-btn:hover { 
+    color: #8C2F2F; /* Đổi màu đỏ */
+    transform: scale(1.2); /* Phóng to nút lên 1.2 lần khi hover */
+}
+
+/* === CSS CHO CÁC NÚT TRÔI NỔI BÊN PHẢI (CART & ZALO) === */
+.floating-actions {
+    position: fixed; /* Ghim cố định không di chuyển khi cuộn trang */
+    bottom: 105px; /* Cách đáy màn hình 105px để tránh đè Chat AI */
+    right: 35px; /* Cách lề phải 35px để căn giữa hoàn hảo */
+    display: flex;
+    flex-direction: column; /* Xếp 2 nút dọc nhau */
+    gap: 10px; /* 2 nút cách nhau 10px */
+    z-index: 1000; /* Đảm bảo nổi lên trên mọi thứ khác */
+}
+
+/* Khung tròn chung cho cả 2 nút */
+.float-btn {
+    width: 45px; 
+    height: 45px; 
+    border-radius: 50%; /* Bo tròn 50% tạo hình tròn hoàn hảo */
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Canh giữa icon/chữ trong nút */
+    color: #fff; /* Màu chữ/icon là trắng */
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* Tạo bóng đổ nhẹ ở dưới */
+    position: relative; /* Làm gốc cho số lượng giỏ hàng bám vào */
+    transition: 0.3s;
+}
+.float-btn:hover { 
+    transform: translateY(-5px); /* Hover vào nút sẽ nẩy nhẹ lên trên 5px */
+}
+
+/* CSS riêng cho nút giỏ hàng màu đen */
+.float-cart { 
+    background: #000; 
+    font-size: 18px; 
+}
+
+/* Số lượng hiện trên góc giỏ hàng */
+.cart-count {
+    position: absolute; /* Nổi đè lên nút giỏ hàng */
+    top: -5px; /* Tràn lên trên 5px */
+    right: -5px; /* Tràn sang phải 5px */
+    background: #000; /* Nền đen */
+    color: #fff; /* Số màu trắng */
+    border: 2px solid #fff; /* Viền màu trắng bao quanh để tách biệt với nền */
+    font-size: 10px; 
+    width: 20px; 
+    height: 20px; 
+    border-radius: 50%; /* Cục hiển thị số cũng hình tròn */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+}
+
+/* CSS riêng cho nút Zalo màu xanh */
+.float-zalo { 
+    background: #0068FF; /* Mã màu xanh đặc trưng của Zalo */
+    font-size: 11px; 
+    font-weight: 900; 
+}
+
+/* === RESPONSIVE (ĐIỀU CHỈNH GIAO DIỆN TRÊN ĐIỆN THOẠI/IPAD) === */
+@media (max-width: 1024px) { 
+    /* Màn hình nhỏ hơn 1024px (iPad) thì lưới sản phẩm thu còn 2 cột */
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) { 
+    /* Màn hình nhỏ hơn 600px (Điện thoại) thì lưới sản phẩm thu còn 1 cột */
+    .product-grid { grid-template-columns: 1fr; }
+}

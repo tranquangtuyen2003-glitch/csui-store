@@ -1,0 +1,340 @@
+/* =========================================
+   1. RESET CSS CƠ BẢN
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f7f6; /* Màu nền xám nhạt */
+    color: #333;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Đảm bảo footer luôn ở dưới cùng */
+}
+
+/* Container giới hạn chiều rộng nội dung */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* =========================================
+   2. HEADER & FOOTER
+   ========================================= */
+/* header {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    padding: 50px 0;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px 0;
+    background-color: #2c3e50;
+    color: white;
+    margin-top: auto; 
+} */
+
+/* =========================================
+   3. PHẦN GIỚI THIỆU (INTRO)
+   ========================================= */
+.intro {
+    text-align: center;
+    margin: 50px 0 40px;
+}
+
+.intro h2 {
+    color: #2c3e50;
+    font-size: 2rem;
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+/* Đường gạch ngang dưới tiêu đề */
+.intro h2::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 4px;
+    background-color: #4facfe;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.intro p {
+    color: #666;
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+
+/* =========================================
+   4. DANH SÁCH THÀNH VIÊN (FLEXBOX)
+   ========================================= */
+.team-container {
+    display: flex;
+    flex-wrap: wrap; /* Cho phép rớt dòng */
+    justify-content: center; /* Căn giữa các thẻ (giúp 2 thẻ cuối nằm giữa) */
+    gap: 30px;
+    margin-bottom: 80px;
+}
+
+/* Thẻ (Card) từng thành viên */
+.team-card {
+    background: white;
+    width: calc(33.333% - 20px); /* Chia 3 cột trên màn hình lớn */
+    min-width: 260px;
+    max-width: 320px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    text-align: center;
+    padding-bottom: 25px;
+}
+
+/* Hiệu ứng khi di chuột vào thẻ */
+.team-card:hover {
+    transform: translateY(-10px); /* Nổi lên trên */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+/* Phần hình ảnh trong thẻ */
+.card-img {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.team-card:hover .card-img img {
+    transform: scale(1.1); /* Phóng to ảnh nhẹ khi hover */
+}
+
+/* Phần thông tin trong thẻ */
+.card-info {
+    padding: 20px 15px 0;
+}
+
+.card-info h3 {
+    font-size: 1.3rem;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.card-info .role {
+    color: #4facfe;
+    font-weight: bold;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+.card-info .student-id {
+    color: #7f8c8d;
+    font-size: 0.85rem;
+}
+
+/* =========================================
+   5. HỘP THOẠI CHI TIẾT (MODAL)
+   ========================================= */
+.modal {
+    display: none; /* Ẩn mặc định, sẽ được JS đổi thành flex khi click */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6); /* Nền đen mờ */
+    backdrop-filter: blur(4px); /* Làm mờ cảnh phía sau */
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal.active {
+    display: flex; /* Hiển thị modal */
+}
+
+.modal-content {
+    background-color: white;
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 650px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    animation: slideUp 0.3s ease;
+}
+
+/* Nút X để đóng */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-btn:hover {
+    color: #ff4757; /* Đổi màu đỏ khi hover */
+}
+
+/* Nội dung bên trong Modal */
+.modal-body {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.modal-body img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%; /* Bo tròn ảnh */
+    object-fit: cover;
+    border: 5px solid #4facfe;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.modal-text h2 {
+    color: #2c3e50;
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.modal-text h4 {
+    color: #4facfe;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.modal-text p {
+    color: #555;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* Icon mạng xã hội */
+.social-links a {
+    color: #7f8c8d;
+    font-size: 1.5rem;
+    margin-right: 15px;
+    transition: color 0.3s, transform 0.3s;
+    display: inline-block;
+}
+
+.social-links a:hover {
+    color: #4facfe;
+    transform: translateY(-3px); /* Nảy lên nhẹ */
+}
+
+/* =========================================
+   6. RESPONSIVE (THÍCH ỨNG MÀN HÌNH NHỎ)
+   ========================================= */
+@media (max-width: 768px) {
+    .modal-body {
+        flex-direction: column; /* Chuyển thành cột dọc trên điện thoại */
+        text-align: center;
+    }
+    
+    .team-card {
+        width: calc(50% - 15px); /* 2 cột trên tablet */
+    }
+}
+
+@media (max-width: 480px) {
+    .team-card {
+        width: 100%; /* 1 cột trên điện thoại nhỏ */
+    }
+}
+
+/* Animation Keyframes */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* 1. Sửa lại khung chứa nội dung Modal để căn giữa mọi thứ */
+.modal-content { /* Tên class này có thể thay đổi tùy HTML của em, thường là thẻ div bọc bên trong Modal */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Canh giữa tất cả theo chiều dọc */
+    padding: 40px 30px;
+    max-width: 650px; /* Giới hạn chiều rộng để dòng chữ không bị kéo dài lê thê */
+    margin: 0 auto;
+    position: relative;
+}
+
+/* 2. Sửa lại cái Avatar cho tròn trịa và nằm ngay ngắn */
+#modalImg {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%; /* Bo tròn 100% */
+    object-fit: cover;
+    margin: 0 auto 20px auto; /* Canh giữa Avatar và cách viền dưới 20px */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Thêm bóng đổ nhẹ cho sang trọng */
+    display: block;
+}
+
+/* 3. Căn giữa các tiêu đề (Tên, Chức vụ, MSSV) */
+#modalName {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+#modalRole {
+    text-align: center;
+    color: #007bff; /* Giữ màu xanh của em */
+    margin-bottom: 5px;
+}
+
+#modalId {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px; /* Cách một khoảng lớn trước khi vào phần mô tả */
+}
+
+/* 4. ĐIỂM QUAN TRỌNG NHẤT: Sửa lỗi IN HOA và dãn dòng cho dễ đọc */
+#modalDesc {
+    text-transform: none !important; /* ÉP BUỘC hủy bỏ lệnh in hoa (uppercase) */
+    text-align: justify; /* Căn đều 2 bên mép chữ cho vuông vức */
+    line-height: 1.8; /* Tăng khoảng cách giữa các dòng cho thoáng mắt */
+    font-size: 15px;
+    color: #333;
+    width: 100%;
+}

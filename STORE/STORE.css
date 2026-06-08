@@ -1,0 +1,304 @@
+/* ========================================================
+   1. CÀI ĐẶT CƠ BẢN DO YÊU CẦU CHỈ CHỨA NỘI DUNG NÀY
+   ======================================================== */
+/* * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+} */
+
+  body {
+    /* Tone màu chủ đạo Trắng & Đen xuyên suốt trang HTML */
+    background-color: #fff;
+    color: #000;
+    /* Cho phép cuộn khi nội dung vượt quá 1 màn hình */
+    overflow-y: auto;
+    overflow-x: hidden;
+    /* Bật Flexbox để chia thành 3 phần dọc: Header -> Bản đồ 60/40 -> Footer */
+    display: flex;
+    flex-direction: column;
+    /* Cho phép nội dung dài hơn 100vh và tự mở rộng so với chiều cao nội dung */
+    min-height: 100vh;
+    height: auto;
+} 
+ 
+
+/* Khung bọc toàn màn hình hiển thị 100% diện tích không thừa thiếu */
+.full-layout {
+    display: flex;
+    /* Lấp đầy tất cả khoảng không gian trống còn sót lại giữa Header và Footer */
+    flex: 1;
+    /* Loại bỏ width/height tuyệt đối cũ để tránh tràn khung vì body đã lấy 100vh */
+    width: 100%; 
+    height: 100%;
+    /* Cho phép cuộn nội dung con khi cần, không chặn cuộn trang tổng */
+    overflow: visible;
+}
+
+/* Ẩn thanh cuộn chung nhưng cho phép kéo bằng chuột / touch */
+body {
+    -ms-overflow-style: none;  /* IE và Edge */
+    scrollbar-width: none;     /* Firefox */
+}
+body::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+/* ========================================================
+   2. BÊN TRÁI: DÀNH CHO BẢN ĐỒ CÔNG TY CHIẾM 60% 
+   ======================================================== */
+.map-section {
+    /* Ép cứng độ rộng cột bên trái là 60% không được co giãn biến tỷ lệ vỡ layout */
+    flex: 0 0 60%;
+    height: auto;
+    /* Gạch 1 đường viền đen đậm cắt ngang đôi màn hình theo tone web */
+    border-right: 5px solid #000;
+    background-color: #eee;
+    /* Lót nền khi xui bị đứt cáp mất mạng */
+}
+
+/* Thẻ Iframe để dẫn cửa kính Google Maps soi chiếu từ vệ tinh xuống */
+.map-section iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* ========================================================
+   3. BÊN PHẢI: HIỂN THỊ CHI NHÁNH CỬA HÀNG CHIẾM 40%
+   ======================================================== */
+.stores-section {
+    /* Cột phải sẽ Rộng chính xác 40%, điền đầy phần còn trống */
+    flex: 0 0 40%;
+    height: 100%;
+    /* Thêm tone nền Trắng phớt kem nhẹ tách tách nhẹ với ruột Thẻ trắng chói */
+    background-color: #f9f9f9;
+    padding: 20px;
+    /* Do 6 chi nhánh được tạo sẽ bị dài tuột quá màn hình, nên lệnh này bơm thêm thanh cuộn dọc nội bộ bên phải (scroll) */
+    overflow-y: auto;
+    -ms-overflow-style: none;  /* IE và Edge */
+    scrollbar-width: none;     /* Firefox */
+}
+
+/* ẩn thanh cuộn webkit cho stores-section */
+.stores-section::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+/* Tiêu đề giới thiệu góc phải Cột */
+.stores-title {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+    /* Ép cho in Hoa chữ mập lên thành tựa đề báo */
+    text-transform: uppercase;
+    color: #000;
+    /* Kẻ một rãnh đường đen ngang cách điệu bên dưới tựa đề  */
+    border-bottom: 2px solid #000;
+    padding-bottom: 15px;
+}
+
+/* Lồng chứa toàn bộ hộp thư mang tổng 6 thẻ cửa hàng vào đây */
+.store-list {
+    display: flex;
+    /* Bình thường Flex là trải dạt ngang, cài 'column' ép nắn bọn nó phải tụ lại xếp dọc xuống. 
+       Qua đó 1 CỘT thẻ chi nhánh tự biến hóa thành layout dạng 'HÀNG NGANG' */
+    flex-direction: column;
+    /* Cự ly tách nhau xé nháp ra 15px */
+    gap: 15px;
+
+    /* Ẩn các mục dưới và cho phép cuộn khi cần */
+    max-height: calc(100vh - 280px); /* điều chỉnh theo header/footer */
+    overflow-y: auto;
+    overflow-x: hidden;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.store-list::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+/* ========================================================
+   4. THIẾT KẾ DẠNG 1: THẺ CỬA HÀNG MẶC ĐỊNH
+   (Hiển thị 4 hàng ngang bên trong 1 Chi nhánh)
+   ======================================================== */
+.store-card {
+    background-color: #fff;
+    /* Củng cố nét tone ĐEN-TRẮNG bằng các viền đóng khung đen */
+    border: 2px solid #000;
+    padding: 15px 20px;
+    /* Cài thời gian mượt mờ cho sự đổi hình thể khi quệt chuột hover nhấp thả */
+    transition: all 0.3s ease;
+}
+
+.store-card:hover {
+    /* Kỹ xảo đánh hộp box-shadow với tia xéo xéo đen ngòm tạo hiệu ứng đổ khối cục gạch nổi Retro */
+    box-shadow: 6px 6px 0px 0px #000;
+    /* Nâng rướn nhẹ cụm khối ngược kéo về hướng Tây Bắc lên cao 3pixel */
+    transform: translate(-3px, -3px);
+}
+
+/* >>> Dòng số 1 chuẩn đề: Tên chi nhánh (Tựa Mực Đen) */
+.store-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 5px;
+}
+
+/* >>> Dòng số 2 chuẩn đề: Địa chỉ ghi chú (Xám rất khét #333) */
+.store-address {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 5px;
+    line-height: 1.4;
+}
+
+/* >>> Dòng số 3 chuẩn đề: Số hotline liên hệ (Đen láy chát #000) */
+.store-phone {
+    font-size: 14px;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 15px;
+}
+
+/* >>> Dòng số 4 chuẩn đề: Nút bấm click chỉ định "XEM BẢN ĐỒ" */
+.store-btn {
+    /* Nút này sẽ có màu đèn mù #000 và dập chữ font mực trắng */
+    background-color: #000;
+    color: #fff;
+    border: 2px solid #000;
+    /* Phòng hờ lúc đưa chuột viền vẫn là viền đen chuẩn */
+    padding: 10px 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    /* Sải chiều rộng 100% lút từ mép viền trái sang đến mép vách dậu bìa phải */
+    width: 100%;
+    /* Chữ in lớn lên cho oai */
+    text-transform: uppercase;
+}
+
+.store-btn:hover {
+    /* Chạm chuột sẽ chuyển kiếp lật pha: Background bốc màu Trắng kem và Chữ lún ngược về Đen */
+    background-color: #fff;
+    color: #000;
+}
+
+/* ========================================================
+   5. THIẾT KẾ DẠNG 2: THỂ HIỆN DẠNG MỞ RỘNG 
+   ======================================================== */
+
+/* Cục khối Thông Tin mở rộng lúc ta chưa CLICK rớ tay vào thì sẽ bị Giấu Cất đi (Ký sinh display: none) */
+.expanded-info {
+    display: none;
+    margin-top: 15px;
+    padding-top: 15px;
+    /* Cắt 1 rãnh vẽ gạch cưa gạch đứt phân chia nấm mồ giới ranh Dạng 1 và Mở rộng Dạng 2 */
+    border-top: 1px dashed #000;
+    font-size: 13px;
+}
+
+/* THUỘC TÍNH KHAI ẤN: KHI người dùng bấm mổi câu lệnh đính Class 'active-expand' 
+   từ code rễ JAVASCRIPT thì nó mới tự động lật tẩy bài hóa thành display: block. */
+.store-card.active-expand .expanded-info {
+    display: block;
+}
+
+/* Nút siêu link dẫn trực tiếp Dẫn Đường sang mở dạo 1 vòng tới trang Google Maps cho chi nhánh đó */
+.direct-map-link {
+    /* Hiển thị giống hệt kiểu dáng viên xây gạch nằm cúp line block */
+    display: inline-block;
+    margin-top: 10px;
+    /* Đã là Tone xuyệt Tone không màu sắc thì nút này nên mang màu xám thạch #333 trầm nhạt (Trắng vs Đen)  */
+    color: #fff;
+    background-color: #333;
+    text-decoration: none;
+    /* Khử gạch chân truyền kì của thẻ HTML <a> */
+    padding: 8px 12px;
+    text-align: center;
+    font-weight: bold;
+    width: 100%;
+}
+
+.direct-map-link:hover {
+    /* Đè xịt đen tối đậm sâu ngút khi lướt lên link */
+    background-color: #000;
+}
+
+/* ========================================================
+   6. GHI ĐÈ GIAO DIỆN CHUNG: LOẠI BỎ KHOẢNG TRẮNG FOOTER
+   ======================================================== */
+.site-footer {
+    /* Xoá khoảng trắng 60px tạo ra bởi Head_Footer.css để footer dính sát mép layout bản đồ */
+    margin-top: 0;
+}
+
+/* =======================================
+   7. CSS CHUỘT SAKURA & NAM CHÂM
+======================================= */
+body, a, button, .store-btn { }
+#sakura-cursor-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
+.sakura-star { position: absolute; width: 24px; height: 24px; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ffb7c5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'); background-size: contain; background-repeat: no-repeat; transform: translate(-50%, -50%); pointer-events: none; z-index: 10000; filter: drop-shadow(0 0 5px #ffb7c5); }
+.sakura-petal { position: absolute; background-color: #ffb7c5; border-radius: 50% 0 50% 50%; opacity: 0.8; pointer-events: none; animation: petal-fall 1.5s ease-out forwards; box-shadow: 0 0 3px rgba(255, 183, 197, 0.5); }
+@keyframes petal-fall { 0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0.5) rotate(var(--rotation)); opacity: 0; } }
+.store-btn, .search-btn { will-change: transform; display: inline-block; }
+
+/* =======================================
+   8. CSS SUPER DARK MODE - ÉP MÀU TẬN GỐC
+======================================= */
+body.dark-theme {
+    background-color: #121212 !important; /* Ép nền tổng thành đen */
+    color: #f1f1f1 !important;
+}
+
+body.dark-theme .full-layout,
+body.dark-theme .stores-section {
+    background-color: transparent !important;
+    color: #fff !important;
+}
+
+body.dark-theme .store-card {
+    background-color: #1e1e1e !important;
+    border: 1px solid #333 !important;
+    color: #f1f1f1 !important;
+}
+
+body.dark-theme .stores-title,
+body.dark-theme .store-name {
+    color: #fff !important;
+}
+
+body.dark-theme .store-address,
+body.dark-theme .store-phone,
+body.dark-theme .expanded-info p {
+    color: #ddd !important;
+}
+
+body.dark-theme .expanded-info {
+    background-color: #2a2a2a !important;
+    border-top: 1px solid #444 !important;
+}
+
+body.dark-theme .store-btn {
+    background-color: #333 !important;
+    color: #fff !important;
+    border-color: #555 !important;
+}
+
+body.dark-theme .store-btn:hover {
+    background-color: #fff !important;
+    color: #000 !important;
+}
+
+/* Bọc viền bản đồ cho tiệp màu tối */
+body.dark-theme .map-section iframe {
+    border: 1px solid #333 !important;
+    opacity: 0.85; /* Giảm độ sáng bản đồ một xíu cho đỡ chói */
+}
